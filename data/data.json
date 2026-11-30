@@ -245,13 +245,13 @@
     "Merek":  "SANY",
     "Jenis":  "Motor Grader",
     "Model":  "SANY STG 230 C-8S",
-    "MA":  "81.87%",
-    "HMTotal":  191.4,
+    "MA":  "82.50%",
+    "HMTotal":  200.5,
     "PAPct":  84,
-    "PAHours":  38.4,
-    "MOHH":  274.6,
-    "Fuel":  2814.7,
-    "FuelRatio":  14.71,
+    "PAHours":  39.4,
+    "MOHH":  284.7,
+    "Fuel":  3054.7,
+    "FuelRatio":  15.24,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -260,13 +260,13 @@
     "Merek":  "SEM",
     "Jenis":  "Motor Grader",
     "Model":  "SEM 915",
-    "MA":  "98.36%",
-    "HMTotal":  232.8,
+    "MA":  "98.41%",
+    "HMTotal":  241.6,
     "PAPct":  98,
-    "PAHours":  43.2,
-    "MOHH":  280.6,
-    "Fuel":  3109,
-    "FuelRatio":  13.35,
+    "PAHours":  44.4,
+    "MOHH":  290.6,
+    "Fuel":  3269.5,
+    "FuelRatio":  13.53,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "GIP H1",
@@ -280,8 +280,8 @@
     "PAPct":  100,
     "PAHours":  8.3,
     "MOHH":  60.1,
-    "Fuel":  551.5,
-    "FuelRatio":  10.65,
+    "Fuel":  884,
+    "FuelRatio":  17.07,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -295,8 +295,8 @@
     "PAPct":  96,
     "PAHours":  39,
     "MOHH":  282,
-    "Fuel":  3956.7,
-    "FuelRatio":  17.03,
+    "Fuel":  4338.6,
+    "FuelRatio":  18.67,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -310,8 +310,8 @@
     "PAPct":  96,
     "PAHours":  47.5,
     "MOHH":  279,
-    "Fuel":  3834.3,
-    "FuelRatio":  17.31,
+    "Fuel":  4201,
+    "FuelRatio":  18.97,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -325,8 +325,8 @@
     "PAPct":  94,
     "PAHours":  38,
     "MOHH":  280.5,
-    "Fuel":  3899.5,
-    "FuelRatio":  17.34,
+    "Fuel":  4245.3,
+    "FuelRatio":  18.88,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -340,8 +340,8 @@
     "PAPct":  94,
     "PAHours":  40.3,
     "MOHH":  279.4,
-    "Fuel":  3722.6,
-    "FuelRatio":  16.72,
+    "Fuel":  4015.2,
+    "FuelRatio":  18.03,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -350,13 +350,13 @@
     "Merek":  "SEM",
     "Jenis":  "Compactor",
     "Model":  "SEM 510",
-    "MA":  "99.11%",
-    "HMTotal":  220,
+    "MA":  "99.14%",
+    "HMTotal":  229,
     "PAPct":  99,
-    "PAHours":  57.8,
-    "MOHH":  280.3,
-    "Fuel":  2351.6,
-    "FuelRatio":  10.69,
+    "PAHours":  58.8,
+    "MOHH":  290.3,
+    "Fuel":  2537.6,
+    "FuelRatio":  11.08,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -365,13 +365,13 @@
     "Merek":  "SEM",
     "Jenis":  "Compactor",
     "Model":  "SEM 510",
-    "MA":  "97.46%",
-    "HMTotal":  224.4,
-    "PAPct":  97,
-    "PAHours":  48.8,
-    "MOHH":  280.3,
-    "Fuel":  2203,
-    "FuelRatio":  9.82,
+    "MA":  "97.55%",
+    "HMTotal":  233.2,
+    "PAPct":  98,
+    "PAHours":  50,
+    "MOHH":  290.3,
+    "Fuel":  2326,
+    "FuelRatio":  9.97,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -385,8 +385,8 @@
     "PAPct":  100,
     "PAHours":  47,
     "MOHH":  280.1,
-    "Fuel":  2404,
-    "FuelRatio":  10.31,
+    "Fuel":  2704,
+    "FuelRatio":  11.6,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -400,8 +400,8 @@
     "PAPct":  96,
     "PAHours":  53.1,
     "MOHH":  284.4,
-    "Fuel":  2273.4,
-    "FuelRatio":  10.34,
+    "Fuel":  2484.6,
+    "FuelRatio":  11.3,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -415,8 +415,8 @@
     "PAPct":  100,
     "PAHours":  9.1,
     "MOHH":  60,
-    "Fuel":  302.1,
-    "FuelRatio":  5.94,
+    "Fuel":  510.9,
+    "FuelRatio":  10.04,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -430,8 +430,8 @@
     "PAPct":  100,
     "PAHours":  43.3,
     "MOHH":  281,
-    "Fuel":  2074,
-    "FuelRatio":  8.73,
+    "Fuel":  2282,
+    "FuelRatio":  9.6,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -445,8 +445,8 @@
     "PAPct":  97,
     "PAHours":  61,
     "MOHH":  277,
-    "Fuel":  1911,
-    "FuelRatio":  9.19,
+    "Fuel":  2078,
+    "FuelRatio":  9.99,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -460,8 +460,8 @@
     "PAPct":  99,
     "PAHours":  55.8,
     "MOHH":  282.5,
-    "Fuel":  2845.4,
-    "FuelRatio":  12.66,
+    "Fuel":  3101.9,
+    "FuelRatio":  13.8,
     "Capacity":  "20 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -475,8 +475,8 @@
     "PAPct":  89,
     "PAHours":  47.9,
     "MOHH":  279.7,
-    "Fuel":  2048.6,
-    "FuelRatio":  10.2,
+    "Fuel":  2269.4,
+    "FuelRatio":  11.3,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -490,8 +490,8 @@
     "PAPct":  100,
     "PAHours":  65,
     "MOHH":  281.5,
-    "Fuel":  2300.8,
-    "FuelRatio":  10.68,
+    "Fuel":  2536,
+    "FuelRatio":  11.77,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -501,12 +501,12 @@
     "Jenis":  "Compactor",
     "Model":  "SANY SSR120C-10S",
     "MA":  "100.00%",
-    "HMTotal":  223.1,
+    "HMTotal":  232.1,
     "PAPct":  100,
-    "PAHours":  57.2,
-    "MOHH":  280.3,
-    "Fuel":  2378.8,
-    "FuelRatio":  10.66,
+    "PAHours":  58.2,
+    "MOHH":  290.3,
+    "Fuel":  2580.4,
+    "FuelRatio":  11.12,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -520,8 +520,8 @@
     "PAPct":  88,
     "PAHours":  44.7,
     "MOHH":  279.4,
-    "Fuel":  2028.6,
-    "FuelRatio":  10.15,
+    "Fuel":  2277,
+    "FuelRatio":  11.4,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -535,8 +535,8 @@
     "PAPct":  99,
     "PAHours":  47.5,
     "MOHH":  282,
-    "Fuel":  3478.3,
-    "FuelRatio":  15.17,
+    "Fuel":  3753.7,
+    "FuelRatio":  16.37,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -550,8 +550,8 @@
     "PAPct":  91,
     "PAHours":  37.2,
     "MOHH":  281,
-    "Fuel":  4545.8,
-    "FuelRatio":  20.74,
+    "Fuel":  4982.7,
+    "FuelRatio":  22.73,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -565,8 +565,8 @@
     "PAPct":  97,
     "PAHours":  51.4,
     "MOHH":  278.7,
-    "Fuel":  3321.5,
-    "FuelRatio":  15.31,
+    "Fuel":  3552.7,
+    "FuelRatio":  16.38,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -580,8 +580,8 @@
     "PAPct":  97,
     "PAHours":  43.6,
     "MOHH":  284.1,
-    "Fuel":  3845.3,
-    "FuelRatio":  16.63,
+    "Fuel":  4149.6,
+    "FuelRatio":  17.95,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -590,13 +590,13 @@
     "Merek":  "CAT",
     "Jenis":  "Excavator",
     "Model":  "CAT 320 GX",
-    "MA":  "96.00%",
-    "HMTotal":  232.9,
-    "PAPct":  96,
-    "PAHours":  36.8,
-    "MOHH":  280.9,
-    "Fuel":  3630.1,
-    "FuelRatio":  15.59,
+    "MA":  "95.28%",
+    "HMTotal":  239.1,
+    "PAPct":  95,
+    "PAHours":  38.1,
+    "MOHH":  290.9,
+    "Fuel":  4486.9,
+    "FuelRatio":  18.77,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -610,8 +610,8 @@
     "PAPct":  91,
     "PAHours":  31.5,
     "MOHH":  267,
-    "Fuel":  1967,
-    "FuelRatio":  9.32,
+    "Fuel":  2149,
+    "FuelRatio":  10.18,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -625,8 +625,8 @@
     "PAPct":  94,
     "PAHours":  33,
     "MOHH":  283,
-    "Fuel":  2023,
-    "FuelRatio":  8.72,
+    "Fuel":  2176,
+    "FuelRatio":  9.38,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -640,8 +640,8 @@
     "PAPct":  80,
     "PAHours":  45,
     "MOHH":  259,
-    "Fuel":  1538,
-    "FuelRatio":  9.44,
+    "Fuel":  1705,
+    "FuelRatio":  10.46,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -650,13 +650,13 @@
     "Merek":  "HINO",
     "Jenis":  "Dump Truck",
     "Model":  "Hino 500",
-    "MA":  "94.86%",
-    "HMTotal":  218.6,
+    "MA":  "95.03%",
+    "HMTotal":  228.5,
     "PAPct":  96,
-    "PAHours":  47.5,
-    "MOHH":  278.5,
-    "Fuel":  1893,
-    "FuelRatio":  8.66,
+    "PAHours":  48.5,
+    "MOHH":  289.4,
+    "Fuel":  2050,
+    "FuelRatio":  8.97,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -665,13 +665,13 @@
     "Merek":  "HINO",
     "Jenis":  "Dump Truck",
     "Model":  "Hino 500",
-    "MA":  "88.61%",
-    "HMTotal":  220.4,
-    "PAPct":  89,
-    "PAHours":  33.7,
-    "MOHH":  284.3,
-    "Fuel":  1978,
-    "FuelRatio":  8.97,
+    "MA":  "89.01%",
+    "HMTotal":  229.5,
+    "PAPct":  90,
+    "PAHours":  34.7,
+    "MOHH":  294.4,
+    "Fuel":  2143,
+    "FuelRatio":  9.34,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -685,8 +685,8 @@
     "PAPct":  91,
     "PAHours":  34.1,
     "MOHH":  275.1,
-    "Fuel":  1892,
-    "FuelRatio":  8.76,
+    "Fuel":  2090,
+    "FuelRatio":  9.68,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -695,13 +695,13 @@
     "Merek":  "Mitsubishi",
     "Jenis":  "Trado",
     "Model":  "Fuso",
-    "MA":  "74.04%",
-    "HMTotal":  99.9,
-    "PAPct":  77,
-    "PAHours":  98.1,
-    "MOHH":  262.4,
+    "MA":  "75.83%",
+    "HMTotal":  110.8,
+    "PAPct":  79,
+    "PAHours":  107.2,
+    "MOHH":  284.5,
     "Fuel":  1293.8,
-    "FuelRatio":  12.95,
+    "FuelRatio":  11.68,
     "Capacity":  "-"
 },{
     "Vendor":  "GIP H1",
@@ -715,8 +715,8 @@
     "PAPct":  100,
     "PAHours":  54,
     "MOHH":  270,
-    "Fuel":  800,
-    "FuelRatio":  3.7,
+    "Fuel":  864,
+    "FuelRatio":  4,
     "Capacity":  "5 KL"
 },{
     "Vendor":  "GIP H1",
@@ -730,8 +730,8 @@
     "PAPct":  100,
     "PAHours":  56,
     "MOHH":  280,
-    "Fuel":  800,
-    "FuelRatio":  3.57,
+    "Fuel":  864,
+    "FuelRatio":  3.86,
     "Capacity":  "5 KL"
 },{
     "Vendor":  "JTU",
@@ -760,8 +760,8 @@
     "PAPct":  100,
     "PAHours":  44,
     "MOHH":  283.2,
-    "Fuel":  2857.4,
-    "FuelRatio":  11.95,
+    "Fuel":  2925.5,
+    "FuelRatio":  12.23,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -775,8 +775,8 @@
     "PAPct":  90,
     "PAHours":  116.5,
     "MOHH":  286,
-    "Fuel":  1741.5,
-    "FuelRatio":  12.45,
+    "Fuel":  1869.3,
+    "FuelRatio":  13.36,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "JTU",
@@ -790,8 +790,8 @@
     "PAPct":  78,
     "PAHours":  32.9,
     "MOHH":  296.8,
-    "Fuel":  1761.6,
-    "FuelRatio":  8.86,
+    "Fuel":  1855.3,
+    "FuelRatio":  9.33,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -805,8 +805,8 @@
     "PAPct":  85,
     "PAHours":  42.7,
     "MOHH":  280.8,
-    "Fuel":  2925.7,
-    "FuelRatio":  15.01,
+    "Fuel":  3054.6,
+    "FuelRatio":  15.67,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "JTU",
@@ -865,8 +865,8 @@
     "PAPct":  100,
     "PAHours":  42.8,
     "MOHH":  282.7,
-    "Fuel":  4908.3,
-    "FuelRatio":  20.46,
+    "Fuel":  5121.3,
+    "FuelRatio":  21.35,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "JTU",
@@ -880,8 +880,8 @@
     "PAPct":  99,
     "PAHours":  56.5,
     "MOHH":  280.9,
-    "Fuel":  3758.9,
-    "FuelRatio":  16.99,
+    "Fuel":  3838.8,
+    "FuelRatio":  17.35,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "JTU",
@@ -895,8 +895,8 @@
     "PAPct":  100,
     "PAHours":  40.5,
     "MOHH":  289.7,
-    "Fuel":  4094,
-    "FuelRatio":  16.48,
+    "Fuel":  4291,
+    "FuelRatio":  17.27,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "BDK",
@@ -910,8 +910,8 @@
     "PAPct":  93,
     "PAHours":  36.2,
     "MOHH":  287.4,
-    "Fuel":  2377.1,
-    "FuelRatio":  10.29,
+    "Fuel":  2473,
+    "FuelRatio":  10.7,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -925,8 +925,8 @@
     "PAPct":  88,
     "PAHours":  39,
     "MOHH":  284,
-    "Fuel":  1949.1,
-    "FuelRatio":  9.24,
+    "Fuel":  2067.3,
+    "FuelRatio":  9.8,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -955,8 +955,8 @@
     "PAPct":  98,
     "PAHours":  48.5,
     "MOHH":  281,
-    "Fuel":  2028.3,
-    "FuelRatio":  8.99,
+    "Fuel":  2102.8,
+    "FuelRatio":  9.33,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -985,8 +985,8 @@
     "PAPct":  100,
     "PAHours":  58.1,
     "MOHH":  280,
-    "Fuel":  1949.2,
-    "FuelRatio":  8.78,
+    "Fuel":  2023.8,
+    "FuelRatio":  9.12,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "SKN",
@@ -1000,8 +1000,8 @@
     "PAPct":  89,
     "PAHours":  38.3,
     "MOHH":  283.5,
-    "Fuel":  4033.1,
-    "FuelRatio":  18.93,
+    "Fuel":  4109.8,
+    "FuelRatio":  19.29,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "SKN",
@@ -1015,8 +1015,8 @@
     "PAPct":  99,
     "PAHours":  48,
     "MOHH":  282.6,
-    "Fuel":  4002,
-    "FuelRatio":  17.36,
+    "Fuel":  4115.9,
+    "FuelRatio":  17.86,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "SKN",
@@ -1060,8 +1060,8 @@
     "PAPct":  99,
     "PAHours":  45.5,
     "MOHH":  280.1,
-    "Fuel":  4605.6,
-    "FuelRatio":  19.97,
+    "Fuel":  4776,
+    "FuelRatio":  20.71,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "SKN",
@@ -1070,13 +1070,13 @@
     "Merek":  "SHACMAN",
     "Jenis":  "Water Truck",
     "Model":  "SHACMAN 20 KL",
-    "MA":  "74.44%",
-    "HMTotal":  129.1,
+    "MA":  "75.47%",
+    "HMTotal":  134,
     "PAPct":  98,
-    "PAHours":  448.4,
-    "MOHH":  588,
+    "PAHours":  467.5,
+    "MOHH":  612,
     "Fuel":  1185.8,
-    "FuelRatio":  9.18,
+    "FuelRatio":  8.85,
     "Capacity":  "20 KL"
 },{
     "Vendor":  "SKN",
@@ -1085,13 +1085,13 @@
     "Merek":  "SHACMAN",
     "Jenis":  "Water Truck",
     "Model":  "SHACMAN 20 KL",
-    "MA":  "76.38%",
-    "HMTotal":  185.9,
+    "MA":  "77.25%",
+    "HMTotal":  190.8,
     "PAPct":  83,
-    "PAHours":  342.3,
-    "MOHH":  636,
+    "PAHours":  349.4,
+    "MOHH":  648,
     "Fuel":  1399,
-    "FuelRatio":  7.53,
+    "FuelRatio":  7.33,
     "Capacity":  "20 KL"
 },{
     "Vendor":  "SKN",
