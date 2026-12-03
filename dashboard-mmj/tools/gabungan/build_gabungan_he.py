@@ -598,6 +598,10 @@ def main():
     has_petalt = '<template id="mmjT_petalt">' in shell
     if has_petalt:
         tpls["petalt"] = patch_cmp(re.search(r'<template id="mmjT_petalt">.*?</template>', shell, re.S).group(0), tpls["exec"])
+    # logo peta = logo situs (assets/logo-mmj.png), sama dengan halaman lain (user 2026-11-28: tampilan tidak seragam)
+    for _k in ("peta", "petalt"):
+        if _k in tpls:
+            tpls[_k] = re.sub(r'(<div class="logo">.*?<img[^>]*src=")[^"]+', lambda m: m.group(1) + logo_mmj, tpls[_k], count=1, flags=re.S)
 
     # 3) susun template HE dengan format yang sama seperti build_gabungan.py
     he_head = ('<title data-mmj-head>Dashboard Timesheet HE - MMJ November 2026</title>'
