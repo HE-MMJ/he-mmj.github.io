@@ -10,8 +10,8 @@
     "PAPct":  97,
     "PAHours":  60.7,
     "MOHH":  300,
-    "Fuel":  4262,
-    "FuelRatio":  18.47,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H2",
@@ -25,8 +25,8 @@
     "PAPct":  95,
     "PAHours":  65.2,
     "MOHH":  295,
-    "Fuel":  4222,
-    "FuelRatio":  19.61,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H2",
@@ -40,8 +40,8 @@
     "PAPct":  98,
     "PAHours":  53.2,
     "MOHH":  300,
-    "Fuel":  4742,
-    "FuelRatio":  19.81,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H2",
@@ -55,8 +55,8 @@
     "PAPct":  99,
     "PAHours":  59.9,
     "MOHH":  300,
-    "Fuel":  2890,
-    "FuelRatio":  12.23,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -70,8 +70,8 @@
     "PAPct":  97,
     "PAHours":  71.7,
     "MOHH":  298.1,
-    "Fuel":  2682.4,
-    "FuelRatio":  12.28,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -85,8 +85,8 @@
     "PAPct":  99,
     "PAHours":  59.4,
     "MOHH":  300,
-    "Fuel":  3742.5,
-    "FuelRatio":  15.69,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "20 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -100,8 +100,8 @@
     "PAPct":  85,
     "PAHours":  44.6,
     "MOHH":  294.3,
-    "Fuel":  2515.4,
-    "FuelRatio":  12.23,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -115,8 +115,8 @@
     "PAPct":  97,
     "PAHours":  67.7,
     "MOHH":  298,
-    "Fuel":  2710.8,
-    "FuelRatio":  12.19,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -130,8 +130,8 @@
     "PAPct":  96,
     "PAHours":  108,
     "MOHH":  300,
-    "Fuel":  3430,
-    "FuelRatio":  19,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H2",
@@ -145,8 +145,8 @@
     "PAPct":  98,
     "PAHours":  63.2,
     "MOHH":  300.1,
-    "Fuel":  3912.8,
-    "FuelRatio":  16.93,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H2",
@@ -160,8 +160,8 @@
     "PAPct":  97,
     "PAHours":  46.7,
     "MOHH":  299.1,
-    "Fuel":  4074.8,
-    "FuelRatio":  16.89,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H2",
@@ -175,8 +175,8 @@
     "PAPct":  96,
     "PAHours":  70.7,
     "MOHH":  297,
-    "Fuel":  1840,
-    "FuelRatio":  8.63,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -190,8 +190,8 @@
     "PAPct":  96,
     "PAHours":  96.2,
     "MOHH":  298,
-    "Fuel":  1576,
-    "FuelRatio":  8.35,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -205,8 +205,8 @@
     "PAPct":  94,
     "PAHours":  63.3,
     "MOHH":  297.2,
-    "Fuel":  1792,
-    "FuelRatio":  8.3,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H2",
@@ -220,8 +220,8 @@
     "PAPct":  41,
     "PAHours":  61.1,
     "MOHH":  264,
-    "Fuel":  564.4,
-    "FuelRatio":  12.03,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "-"
 },{
     "Vendor":  "GIP H2",
@@ -235,8 +235,8 @@
     "PAPct":  100,
     "PAHours":  119,
     "MOHH":  270,
-    "Fuel":  513,
-    "FuelRatio":  3.4,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "5 KL"
 },{
     "Vendor":  "GIP H1",
@@ -250,8 +250,8 @@
     "PAPct":  85,
     "PAHours":  40.4,
     "MOHH":  295,
-    "Fuel":  3398.2,
-    "FuelRatio":  16.2,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -265,8 +265,8 @@
     "PAPct":  98,
     "PAHours":  46.4,
     "MOHH":  300.6,
-    "Fuel":  3716.5,
-    "FuelRatio":  15.49,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "GIP H1",
@@ -280,8 +280,8 @@
     "PAPct":  97,
     "PAHours":  41,
     "MOHH":  303.1,
-    "Fuel":  4882,
-    "FuelRatio":  20.34,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -295,8 +295,8 @@
     "PAPct":  97,
     "PAHours":  50,
     "MOHH":  299,
-    "Fuel":  4734,
-    "FuelRatio":  19.81,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -310,8 +310,8 @@
     "PAPct":  94,
     "PAHours":  42.1,
     "MOHH":  300.5,
-    "Fuel":  4765.9,
-    "FuelRatio":  19.86,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -325,8 +325,8 @@
     "PAPct":  95,
     "PAHours":  43.1,
     "MOHH":  299.5,
-    "Fuel":  4558.6,
-    "FuelRatio":  18.99,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "GIP H1",
@@ -340,8 +340,8 @@
     "PAPct":  99,
     "PAHours":  59.8,
     "MOHH":  300.3,
-    "Fuel":  2849.6,
-    "FuelRatio":  11.97,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -355,8 +355,8 @@
     "PAPct":  98,
     "PAHours":  51.1,
     "MOHH":  300.3,
-    "Fuel":  2641,
-    "FuelRatio":  11,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -370,8 +370,8 @@
     "PAPct":  100,
     "PAHours":  49,
     "MOHH":  300,
-    "Fuel":  2994,
-    "FuelRatio":  12.48,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -385,8 +385,8 @@
     "PAPct":  96,
     "PAHours":  55.1,
     "MOHH":  305.3,
-    "Fuel":  2793,
-    "FuelRatio":  11.7,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -400,8 +400,8 @@
     "PAPct":  100,
     "PAHours":  45.3,
     "MOHH":  301,
-    "Fuel":  2541,
-    "FuelRatio":  10.59,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -415,8 +415,8 @@
     "PAPct":  97,
     "PAHours":  77,
     "MOHH":  293,
-    "Fuel":  2186,
-    "FuelRatio":  10.51,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -430,8 +430,8 @@
     "PAPct":  99,
     "PAHours":  59.8,
     "MOHH":  302.9,
-    "Fuel":  3542.9,
-    "FuelRatio":  14.76,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "20 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -445,8 +445,8 @@
     "PAPct":  90,
     "PAHours":  49.9,
     "MOHH":  300.4,
-    "Fuel":  2622.2,
-    "FuelRatio":  11.95,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -460,8 +460,8 @@
     "PAPct":  100,
     "PAHours":  67,
     "MOHH":  302.5,
-    "Fuel":  2902,
-    "FuelRatio":  12.38,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -475,8 +475,8 @@
     "PAPct":  100,
     "PAHours":  59.2,
     "MOHH":  300.8,
-    "Fuel":  2880.4,
-    "FuelRatio":  12,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -490,8 +490,8 @@
     "PAPct":  88,
     "PAHours":  46.7,
     "MOHH":  300.4,
-    "Fuel":  2646.6,
-    "FuelRatio":  12.1,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -505,8 +505,8 @@
     "PAPct":  98,
     "PAHours":  50.5,
     "MOHH":  302,
-    "Fuel":  4183.8,
-    "FuelRatio":  17.43,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -520,8 +520,8 @@
     "PAPct":  91,
     "PAHours":  39.2,
     "MOHH":  304.4,
-    "Fuel":  5523,
-    "FuelRatio":  23.1,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -535,8 +535,8 @@
     "PAPct":  98,
     "PAHours":  57.4,
     "MOHH":  298.7,
-    "Fuel":  3977.7,
-    "FuelRatio":  17.23,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -550,8 +550,8 @@
     "PAPct":  97,
     "PAHours":  45.7,
     "MOHH":  304.6,
-    "Fuel":  4677.3,
-    "FuelRatio":  19.49,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -565,8 +565,8 @@
     "PAPct":  95,
     "PAHours":  39.4,
     "MOHH":  300.9,
-    "Fuel":  4384.9,
-    "FuelRatio":  18.27,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "GIP H1",
@@ -580,8 +580,8 @@
     "PAPct":  92,
     "PAHours":  34.5,
     "MOHH":  297,
-    "Fuel":  2419,
-    "FuelRatio":  10.16,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -595,8 +595,8 @@
     "PAPct":  94,
     "PAHours":  46,
     "MOHH":  303,
-    "Fuel":  2442,
-    "FuelRatio":  10.22,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -610,8 +610,8 @@
     "PAPct":  82,
     "PAHours":  48,
     "MOHH":  289,
-    "Fuel":  1973,
-    "FuelRatio":  10.38,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -625,8 +625,8 @@
     "PAPct":  96,
     "PAHours":  50.4,
     "MOHH":  299.4,
-    "Fuel":  2330,
-    "FuelRatio":  9.85,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -640,8 +640,8 @@
     "PAPct":  90,
     "PAHours":  35.7,
     "MOHH":  305.1,
-    "Fuel":  2406,
-    "FuelRatio":  10.06,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -655,8 +655,8 @@
     "PAPct":  92,
     "PAHours":  35.1,
     "MOHH":  296.1,
-    "Fuel":  2373,
-    "FuelRatio":  10.14,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "GIP H1",
@@ -670,8 +670,8 @@
     "PAPct":  79,
     "PAHours":  112,
     "MOHH":  292.7,
-    "Fuel":  1452.2,
-    "FuelRatio":  12.69,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "-"
 },{
     "Vendor":  "GIP H1",
@@ -685,8 +685,8 @@
     "PAPct":  100,
     "PAHours":  60,
     "MOHH":  300,
-    "Fuel":  960,
-    "FuelRatio":  4,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "5 KL"
 },{
     "Vendor":  "GIP H1",
@@ -700,8 +700,8 @@
     "PAPct":  100,
     "PAHours":  60,
     "MOHH":  300,
-    "Fuel":  960,
-    "FuelRatio":  4,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "5 KL"
 },{
     "Vendor":  "JTU",
@@ -715,8 +715,8 @@
     "PAPct":  98,
     "PAHours":  45.6,
     "MOHH":  300.4,
-    "Fuel":  4064.6,
-    "FuelRatio":  16.26,
+    "Fuel":  238.1,
+    "FuelRatio":  0.95,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "JTU",
@@ -730,8 +730,8 @@
     "PAPct":  100,
     "PAHours":  47.8,
     "MOHH":  303.2,
-    "Fuel":  3110.8,
-    "FuelRatio":  12.18,
+    "Fuel":  157.8,
+    "FuelRatio":  0.62,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -745,8 +745,8 @@
     "PAPct":  84,
     "PAHours":  116.5,
     "MOHH":  306,
-    "Fuel":  1946,
-    "FuelRatio":  13.91,
+    "Fuel":  180.7,
+    "FuelRatio":  1.29,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "JTU",
@@ -760,8 +760,8 @@
     "PAPct":  80,
     "PAHours":  34.9,
     "MOHH":  317.7,
-    "Fuel":  2173.8,
-    "FuelRatio":  9.98,
+    "Fuel":  194.3,
+    "FuelRatio":  0.89,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -775,8 +775,8 @@
     "PAPct":  86,
     "PAHours":  46.1,
     "MOHH":  300.8,
-    "Fuel":  3325.1,
-    "FuelRatio":  15.72,
+    "Fuel":  253.4,
+    "FuelRatio":  1.2,
     "Capacity":  "12 FT"
 },{
     "Vendor":  "JTU",
@@ -790,8 +790,8 @@
     "PAPct":  99,
     "PAHours":  77.7,
     "MOHH":  300.2,
-    "Fuel":  2377,
-    "FuelRatio":  10.88,
+    "Fuel":  100.9,
+    "FuelRatio":  0.46,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -805,8 +805,8 @@
     "PAPct":  57,
     "PAHours":  40.4,
     "MOHH":  303.8,
-    "Fuel":  1490.1,
-    "FuelRatio":  11.17,
+    "Fuel":  163.6,
+    "FuelRatio":  1.23,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -820,8 +820,8 @@
     "PAPct":  100,
     "PAHours":  55.3,
     "MOHH":  305.5,
-    "Fuel":  2783.2,
-    "FuelRatio":  11.12,
+    "Fuel":  178.6,
+    "FuelRatio":  0.71,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "JTU",
@@ -835,8 +835,8 @@
     "PAPct":  100,
     "PAHours":  45.8,
     "MOHH":  301.7,
-    "Fuel":  5504.7,
-    "FuelRatio":  21.51,
+    "Fuel":  374.4,
+    "FuelRatio":  1.46,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "JTU",
@@ -850,8 +850,8 @@
     "PAPct":  99,
     "PAHours":  64.6,
     "MOHH":  300.9,
-    "Fuel":  4117.7,
-    "FuelRatio":  17.67,
+    "Fuel":  385.8,
+    "FuelRatio":  1.66,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "JTU",
@@ -865,8 +865,8 @@
     "PAPct":  100,
     "PAHours":  43.9,
     "MOHH":  309.7,
-    "Fuel":  4521.1,
-    "FuelRatio":  17.06,
+    "Fuel":  315,
+    "FuelRatio":  1.19,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "BDK",
@@ -880,8 +880,8 @@
     "PAPct":  93,
     "PAHours":  38.5,
     "MOHH":  307.4,
-    "Fuel":  2683,
-    "FuelRatio":  10.78,
+    "Fuel":  176,
+    "FuelRatio":  0.71,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -895,8 +895,8 @@
     "PAPct":  89,
     "PAHours":  42,
     "MOHH":  304,
-    "Fuel":  2212.2,
-    "FuelRatio":  9.7,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -910,8 +910,8 @@
     "PAPct":  91,
     "PAHours":  35,
     "MOHH":  301,
-    "Fuel":  2321.9,
-    "FuelRatio":  9.72,
+    "Fuel":  155,
+    "FuelRatio":  0.65,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -925,8 +925,8 @@
     "PAPct":  98,
     "PAHours":  52,
     "MOHH":  301,
-    "Fuel":  2251.9,
-    "FuelRatio":  9.31,
+    "Fuel":  145.6,
+    "FuelRatio":  0.6,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -940,8 +940,8 @@
     "PAPct":  94,
     "PAHours":  40,
     "MOHH":  302,
-    "Fuel":  2328.3,
-    "FuelRatio":  9.58,
+    "Fuel":  168,
+    "FuelRatio":  0.69,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "BDK",
@@ -955,8 +955,8 @@
     "PAPct":  100,
     "PAHours":  61.2,
     "MOHH":  300.2,
-    "Fuel":  2176.1,
-    "FuelRatio":  9.1,
+    "Fuel":  72.8,
+    "FuelRatio":  0.3,
     "Capacity":  "30 Ton"
 },{
     "Vendor":  "SKN",
@@ -970,8 +970,8 @@
     "PAPct":  89,
     "PAHours":  40.4,
     "MOHH":  303.5,
-    "Fuel":  4468.7,
-    "FuelRatio":  19.35,
+    "Fuel":  299.6,
+    "FuelRatio":  1.3,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "SKN",
@@ -985,8 +985,8 @@
     "PAPct":  99,
     "PAHours":  50,
     "MOHH":  303,
-    "Fuel":  4424.8,
-    "FuelRatio":  17.78,
+    "Fuel":  393.4,
+    "FuelRatio":  1.58,
     "Capacity":  "14 FT"
 },{
     "Vendor":  "SKN",
@@ -1000,8 +1000,8 @@
     "PAPct":  97,
     "PAHours":  45,
     "MOHH":  309,
-    "Fuel":  3427.4,
-    "FuelRatio":  13.49,
+    "Fuel":  231.9,
+    "FuelRatio":  0.91,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "SKN",
@@ -1015,8 +1015,8 @@
     "PAPct":  25,
     "PAHours":  8,
     "MOHH":  304.2,
-    "Fuel":  923.6,
-    "FuelRatio":  13.83,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "10 Ton"
 },{
     "Vendor":  "SKN",
@@ -1030,8 +1030,8 @@
     "PAPct":  99,
     "PAHours":  48.2,
     "MOHH":  300.2,
-    "Fuel":  5138.1,
-    "FuelRatio":  20.72,
+    "Fuel":  379.6,
+    "FuelRatio":  1.53,
     "Capacity":  "PC 200"
 },{
     "Vendor":  "SKN",
@@ -1045,8 +1045,8 @@
     "PAPct":  96,
     "PAHours":  535.8,
     "MOHH":  720,
-    "Fuel":  1231,
-    "FuelRatio":  7.96,
+    "Fuel":  69.2,
+    "FuelRatio":  0.45,
     "Capacity":  "20 KL"
 },{
     "Vendor":  "SKN",
@@ -1060,8 +1060,8 @@
     "PAPct":  85,
     "PAHours":  397.2,
     "MOHH":  720,
-    "Fuel":  1399,
-    "FuelRatio":  6.51,
+    "Fuel":  115.8,
+    "FuelRatio":  0.54,
     "Capacity":  "20 KL"
 },{
     "Vendor":  "SKN",
@@ -1075,8 +1075,8 @@
     "PAPct":  45,
     "PAHours":  236.6,
     "MOHH":  720,
-    "Fuel":  779.8,
-    "FuelRatio":  9.03,
+    "Fuel":  95,
+    "FuelRatio":  1.1,
     "Capacity":  "20 KL"
 },{
     "Vendor":  "SKN",
@@ -1090,8 +1090,8 @@
     "PAPct":  57,
     "PAHours":  307.6,
     "MOHH":  720,
-    "Fuel":  696.2,
-    "FuelRatio":  6.94,
+    "Fuel":  105.2,
+    "FuelRatio":  1.05,
     "Capacity":  "20 KL"
 },{
     "Vendor":  "FBS",
@@ -1105,8 +1105,8 @@
     "PAPct":  146,
     "PAHours":  285,
     "MOHH":  336,
-    "Fuel":  2342.7,
-    "FuelRatio":  11.32,
+    "Fuel":  117.8,
+    "FuelRatio":  0.57,
     "Capacity":  "16 KL"
 },{
     "Vendor":  "FBS",
@@ -1120,8 +1120,8 @@
     "PAPct":  189,
     "PAHours":  552,
     "MOHH":  336,
-    "Fuel":  202.3,
-    "FuelRatio":  2.41,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "22 KL"
 },{
     "Vendor":  "FBS",
@@ -1135,8 +1135,8 @@
     "PAPct":  104,
     "PAHours":  279,
     "MOHH":  336,
-    "Fuel":  770.1,
-    "FuelRatio":  10.7,
+    "Fuel":  117.8,
+    "FuelRatio":  1.64,
     "Capacity":  "22 KL"
 },{
     "Vendor":  "FBS",
@@ -1150,7 +1150,7 @@
     "PAPct":  143,
     "PAHours":  271,
     "MOHH":  324,
-    "Fuel":  250.6,
-    "FuelRatio":  1.3,
+    "Fuel":  0,
+    "FuelRatio":  0,
     "Capacity":  "20 KL"
 }]
