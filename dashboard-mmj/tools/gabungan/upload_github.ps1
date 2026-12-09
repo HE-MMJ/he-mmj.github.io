@@ -113,15 +113,20 @@ if ((Test-Path $CSR) -and (Test-Path "$REPO\CSR\index.html")) {
 $OUTS = @(".")
 git add -A -- $OUTS
 git diff --cached --quiet -- $OUTS
-if ($LASTEXITCODE -eq 0) {
+$adaBaru = ($LASTEXITCODE -ne 0)
+# commit lokal yang belum terunggah (mis. sinkron data HE yang disetujui user) tetap di-push
+$belumPush = [int](git rev-list --count origin/main..HEAD)
+if (-not $adaBaru -and $belumPush -eq 0) {
     Write-Host ""
     Write-Host "Tidak ada perubahan - dashboard online sudah sama dengan versi terbaru." -ForegroundColor Yellow
     exit 0
 }
 Langkah "Upload ke GitHub..."
 $tgl = Get-Date -Format "yyyy-MM-dd HH:mm"
-git commit -q -m "Update Dashboard MMJ $tgl"
-if ($LASTEXITCODE -ne 0) { Gagal "git commit." }
+if ($adaBaru) {
+    git commit -q -m "Update Dashboard MMJ $tgl"
+    if ($LASTEXITCODE -ne 0) { Gagal "git commit." }
+}
 git push -q origin main
 if ($LASTEXITCODE -ne 0) { Gagal "git push. Cek koneksi internet / login GitHub (gh auth login)." }
 & python "$GAB\Tools\selaraskan_repo.py" "$REPO" --commit      # simpan versi lokal ini sebagai acuan upload berikutnya
