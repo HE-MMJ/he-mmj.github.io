@@ -46,7 +46,8 @@ html.mmj-in .side ~ *, html.mmj-in .mmjtop ~ *{animation:mmjIn .34s cubic-bezier
     if(k in DC) return DC[k];
     DC[k] = null; var f = T[k]; if(!f) return null;
     var ss = f.querySelectorAll("script");
-    for(var i=0;i<ss.length;i++){ var m = /const DATA\s*=\s*(\{[\s\S]*?\});\s*\n/.exec(ss[i].text || ss[i].textContent || "");
+    for(var i=0;i<ss.length;i++){ var tx = ss[i].text || ss[i].textContent || "", m = /const DATA\s*=\s*(\{[\s\S]*?\});\s*\n/.exec(tx), z = /const DATA\s*=\s*MMJ_INFLATE\((\{[\s\S]*?\})\);\s*\n/.exec(tx);
+      if(z && window.MMJ_INFLATE){ try{ DC[k] = window.MMJ_INFLATE(JSON.parse(z[1])); }catch(e){} break; }
       if(m){ try{ DC[k] = JSON.parse(m[1]); }catch(e){} break; } }
     return DC[k];
   };
