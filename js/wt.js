@@ -97,7 +97,8 @@
   function rangeLabel() {
     const rs = rangeState();
     const nm = d => String(d).padStart(2, '0');
-    return nm(rs.from) + ' Nov \u2013 ' + nm(rs.to) + ' Nov ' + PERIODE.y;
+    const bl = BULAN_ID[PERIODE.m - 1];
+    return nm(rs.from) + ' ' + bl + ' \u2013 ' + nm(rs.to) + ' ' + bl + ' ' + PERIODE.y;
   }
 
   function hitung(rows) {
@@ -245,8 +246,7 @@
     const singleVendor = v => (['TLK', 'FBS', 'ASA'].indexOf(vendorKey(v)) >= 0);
     return rows.map(d => {
       const single = singleVendor(d.Vendor) || (d.Shift2 === false || d.Shift2 === 0);
-      const S = (Array.isArray(d.BelumS) && d.BelumS.length === 30) ? d.BelumS.slice() : new Array(30).fill(0);
-      const M = (Array.isArray(d.BelumM) && d.BelumM.length === 30) ? d.BelumM.slice() : new Array(30).fill(0);
+      const { S, M } = ceklisShift(d, single);
       return { Unit: d.Unit, Vendor: d.Vendor, Area: d.Area || '-', single: single, S: S, M: M };
     });
   };

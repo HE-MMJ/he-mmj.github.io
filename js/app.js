@@ -179,9 +179,9 @@ function rangeState() {
   let from = fEl ? dayOf(fEl.value) : 0;
   let to = tEl ? dayOf(tEl.value) : 0;
   if (!from) from = 1;
-  if (!to) to = 30;
+  if (!to) to = PERIODE.last;
   if (from > to) { const x = from; from = to; to = x; }
-  const full = (from <= 1 && to >= 30);
+  const full = (from <= 1 && to >= PERIODE.last);
   return { from, to, full };
 }
 
@@ -1143,10 +1143,10 @@ function updateChartNote() {
     : dasarCap;
 }
 
-// ---------- tabel Timesheet Belum di Terima (grid Kode Unit | Area | 1..30 | Total) ----------
+// ---------- tabel Timesheet Belum di Terima (grid Kode Unit | Area | 1..akhir bulan | Total) ----------
 // ikut terfilter oleh Vendor, Area Kerja, dan Unit Type seperti tabel Review Unit
 
-// status ceklis 30 hari untuk satu unit (true = timesheet sudah diterima)
+// status ceklis per hari (1..akhir bulan) untuk satu unit (true = timesheet sudah diterima)
 function belumDays(d) {
   const days = d.Days || {};
   // data resmi: blok "Timesheet Belum di Terima" di sheet Review Unit (Src='review') -> pakai apa adanya
@@ -1158,12 +1158,12 @@ function belumDays(d) {
     pakaiHarian = !Object.keys(days).length;
     if (!pakaiHarian) {
       pakaiHarian = true;
-      for (let h = 1; h <= 30; h++) { if (num(days[String(h)] ?? days[h]) > 0) { pakaiHarian = false; break; } }
+      for (let h = 1; h <= PERIODE.last; h++) { if (num(days[String(h)] ?? days[h]) > 0) { pakaiHarian = false; break; } }
     }
   }
   const DUd = DU_MAP[unitKey(d.Unit)] || {};
   const out = [];
-  for (let hari = 1; hari <= 30; hari++) {
+  for (let hari = 1; hari <= PERIODE.last; hari++) {
     let ada;
     if (pakaiHarian) {
       const v = DUd[String(hari)];
@@ -1191,7 +1191,35 @@ const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep',
     const el = document.getElementById(id);
     if (el) el.textContent = rentang;
   });
+  // input tanggal (markup statis November) disetel ke bulan data
+  const iso = h => `${PERIODE.y}-${String(PERIODE.m).padStart(2, '0')}-${String(h).padStart(2, '0')}`;
+  [['fFrom', 1], ['fTo', PERIODE.last]].forEach(([id, h]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.min = iso(1); el.max = iso(PERIODE.last); el.value = iso(h);
+  });
+  // kolom hari tabel "Belum di Terima" (markup statis 1..30) mengikuti jumlah hari bulan data
+  const hari = Array.from({ length: PERIODE.last }, (_, i) => i + 1);
+  const kepala = id => { const tb = document.getElementById(id); return tb ? tb.closest('table').querySelectorAll('thead tr') : []; };
+  const he = kepala('belumTbody'), wt = kepala('belumWtTbody');
+  if (he.length) he[0].innerHTML = '<th>Kode Unit</th><th>Area</th>' + hari.map(h => `<th class="num">${h}</th>`).join('') + '<th class="num">Total</th>';
+  if (wt.length > 1) {
+    wt[0].innerHTML = '<th rowspan="2">Kode Unit</th><th rowspan="2">Area</th>' + hari.map(h => `<th class="num" colspan="2">${h}</th>`).join('') + '<th rowspan="2" class="num">Total</th>';
+    wt[1].innerHTML = hari.map(() => '<th class="num day-sub">S</th><th class="num day-sub">M</th>').join('');
+  }
 })();
+
+// ceklis WT per shift sepanjang bulan data. BelumS/BelumM dari ekspor selalu 30 hari;
+// hari sesudahnya (tgl 31) dibaca dari Days, kelebihannya (Februari) dipotong.
+function ceklisShift(d, single) {
+  const D = d.Days || {};
+  const isi = (arr, baca) => {
+    const a = (Array.isArray(arr) ? arr : []).slice(0, PERIODE.last);
+    for (let h = a.length + 1; h <= PERIODE.last; h++) { const v = D[String(h)]; a.push(v && baca(v) ? 1 : 0); }
+    return a;
+  };
+  return { S: isi(d.BelumS, v => num(v.S) > 0 || (single && num(v.M) > 0)), M: isi(d.BelumM, v => !single && num(v.M) > 0) };
+}
 
 // batas hari yang seharusnya sudah masuk = kemarin (dibatasi akhir periode)
 function cutoffDay() {
@@ -1267,8 +1295,7 @@ function renderBelum() {
     (!wtPakaiJ || wtJenisCocok(d, fJ))
   ).map(d => {
     const single = WT_SHIFT1.indexOf(wtVendorKey(d.Vendor)) >= 0 || (d.Shift2 === false || d.Shift2 === 0);
-      const S = (Array.isArray(d.BelumS) && d.BelumS.length === 30) ? d.BelumS.slice() : new Array(30).fill(0);
-      const M = (Array.isArray(d.BelumM) && d.BelumM.length === 30) ? d.BelumM.slice() : new Array(30).fill(0);
+    const { S, M } = ceklisShift(d, single);
     return { Unit: d.Unit, Area: d.Area || '-', single: single, S: S, M: M };
   });
 
@@ -1277,7 +1304,7 @@ function renderBelum() {
     const adaHari = belumDays(d);
     let total = 0;
     let cells = '';
-    for (let hari = 1; hari <= 30; hari++) {
+    for (let hari = 1; hari <= PERIODE.last; hari++) {
       const ada = adaHari[hari - 1];
       if (ada) total++;
       const telat = !ada && hari <= BBATAS - 1;
@@ -1290,14 +1317,14 @@ function renderBelum() {
       ${cells}
       <td class="num"><b>${total}</b></td>
     </tr>`;
-  }).join('') || '<tr><td colspan="33" class="wt-empty">Tidak ada unit HE yang cocok dengan filter di atas.</td></tr>';
+  }).join('') || '<tr><td colspan="' + (PERIODE.last + 3) + '" class="wt-empty">Tidak ada unit HE yang cocok dengan filter di atas.</td></tr>';
 
   // ---- WT table (S/M per hari) ----
   if (tbWt) {
     tbWt.innerHTML = wtRows.map(d => {
       let total = 0;
       let cells = '';
-      for (let hari = 1; hari <= 30; hari++) {
+      for (let hari = 1; hari <= PERIODE.last; hari++) {
         const s = d.S[hari - 1], m = d.M[hari - 1];
         const telat = !s && hari <= BBATAS - 1;
         if (d.single) {
@@ -1320,7 +1347,7 @@ function renderBelum() {
         ${cells}
         <td class="num"><b>${total}</b></td>
       </tr>`;
-    }).join('') || '<tr><td colspan="63" class="wt-empty">Tidak ada unit WT yang cocok dengan filter di atas.</td></tr>';
+    }).join('') || '<tr><td colspan="' + (PERIODE.last * 2 + 3) + '" class="wt-empty">Tidak ada unit WT yang cocok dengan filter di atas.</td></tr>';
   }
 }
 
@@ -1394,8 +1421,7 @@ function renderControlHE() {
   const lateWtRows = [];
   WTD.forEach(d => {
     const single = WT_SHIFT1.indexOf(wtVendorKey(d.Vendor)) >= 0 || (d.Shift2 === false || d.Shift2 === 0);
-    const S = (Array.isArray(d.BelumS) && d.BelumS.length === 30) ? d.BelumS : new Array(30).fill(0);
-    const M = (Array.isArray(d.BelumM) && d.BelumM.length === 30) ? d.BelumM : new Array(30).fill(0);
+    const { S, M } = ceklisShift(d, single);
     const hariLate = [];
     for (let h = 1; h <= PERIODE.last; h++) {
       if (h > BBATAS - 1) continue;
@@ -2290,7 +2316,7 @@ function renderKalender() {
     pilihHari(parseInt(b.dataset.day, 10));
   }));
   const rst = pop.querySelector('#fReset');
-  if (rst) rst.addEventListener('click', ev => { ev.stopPropagation(); CAL.pick = null; setRange(1, 30); tutupKalender(); });
+  if (rst) rst.addEventListener('click', ev => { ev.stopPropagation(); CAL.pick = null; setRange(1, PERIODE.last); tutupKalender(); });
 }
 
 function bukaKalender() {
