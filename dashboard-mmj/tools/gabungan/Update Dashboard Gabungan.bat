@@ -15,5 +15,6 @@ if errorlevel 1 (
 )
 echo.
 echo  Membuka dashboard...
-start "" "Dashboard MMJ 2026.html"
+for /f "delims=" %%f in ('dir /b /o-d "Dashboard MMJ ????.html"') do (start "" "%%f" & goto :buka)
+:buka
 timeout /t 4 >nul
