@@ -29,7 +29,18 @@ except ImportError:
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.dirname(TOOLS)                      # ...\03. Rainfall
 TEMPLATE = os.path.join(TOOLS, "losstime_template.html")
-OUTPUT = os.path.join(FOLDER, "Dashboard Loss Time & Curah Hujan 2026.html")
+# Tahun data: variabel lingkungan MMJ_TAHUN; tanpa itu = tahun kemarin (data H-1). Folder data mengikuti tahun:
+# ...\\{tahun-2017}. MMJ {tahun}\\...; skrip & hasil HTML tetap di folder 9. MMJ 2026 (user 2027-01-02: 1 dashboard, 2 tahun)
+TAHUN = int(os.environ.get("MMJ_TAHUN") or (dt.date.today() - dt.timedelta(days=1)).year)
+
+
+def folder_tahun(path, tahun=None):
+    y = tahun or TAHUN
+    return re.sub(r"([\\/])\d+\. MMJ 20\d\d(?=[\\/]|$)", lambda m: f"{m.group(1)}{y - 2017}. MMJ {y}", path, count=1)
+
+
+DATA_DIR = folder_tahun(FOLDER)
+OUTPUT = os.path.join(FOLDER, f"Dashboard Loss Time & Curah Hujan {TAHUN}.html")
 
 TYPES = [("R", "Rain"), ("S", "Slippery"), ("A", "Accident"), ("E", "Evacuation"), ("M", "Mobilisation"),
          ("T", "Technical"), ("NH", "National Holiday"), ("CP", "Community Party"), ("D", "Dust"),
@@ -48,7 +59,7 @@ def find_sources():
     if len(sys.argv) > 1:
         return sys.argv[1:]
     per_month = {}
-    for f in glob.glob(os.path.join(FOLDER, "*", "*Info stop Hauling R_*.xlsx")):
+    for f in glob.glob(os.path.join(DATA_DIR, "*", "*Info stop Hauling R_*.xlsx")):
         name = os.path.basename(f)
         if name.startswith("~$") or not re.match(r"\d{2}\. ", os.path.basename(os.path.dirname(f))):
             continue                                   # hanya folder bulanan "NN. Bulan YYYY"
@@ -68,7 +79,7 @@ def find_sources():
         if key not in per_month or cand > per_month[key]:
             per_month[key] = cand
     if not per_month:
-        raise SystemExit(f"Tidak ada file '*Info stop Hauling R_nn.xlsx' di subfolder bulanan {FOLDER}")
+        raise SystemExit(f"Tidak ada file '*Info stop Hauling R_nn.xlsx' di subfolder bulanan {DATA_DIR}")
     return [per_month[k][2] for k in sorted(per_month)]
 
 
@@ -194,7 +205,7 @@ def read_file(src, codes, cek, stop, rain, months_info):
     name = os.path.basename(src)
     p = re.match(r"(\d{4})\.(\d{2})\.", name)
     ym = f"{p.group(1)}-{p.group(2)}" if p else None
-    tmp = os.path.join(tempfile.gettempdir(), f"mmj_lt_src_{len(months_info)}.xlsx")
+    tmp = os.path.join(tempfile.gettempdir(), f"mmj_lt_src_{TAHUN}_{len(months_info)}.xlsx")
     shutil.copy2(src, tmp)                       # aman walau file sedang dibuka di Excel
     wb = openpyxl.load_workbook(tmp, read_only=True, data_only=True)
     info = {"file": name, "ym": ym, "stop": 0, "rain": 0, "h": 0.0}
@@ -236,7 +247,7 @@ def read_file(src, codes, cek, stop, rain, months_info):
                 cek.append({**base, "msg": f"Code Type '{code or '-'}' tidak dikenal ({dur:.2f} jam) - tidak dihitung", "hapus": True})
             continue
         # Jan-Jun: ikuti kolom Route apa adanya (hanya H1 & H2). Jul-Des: 3 route (H1 / ISP / H2), Area ISP = ISP.
-        three = d.month >= 7
+        three = d.year > 2026 or d.month >= 7          # 2027 dst. selalu 3 route
         if three and area == "Area ISP":
             rt = "ISP"
         elif route in ROUTES and (three or route != "ISP"):
@@ -348,7 +359,7 @@ def main():
     codes = [c for c, _ in TYPES]
     cek, stop, rain, months_info = [], [], [], []
     for src in srcs:
-        print(f"Membaca : {os.path.relpath(src, FOLDER)}")
+        print(f"Membaca : {os.path.relpath(src, DATA_DIR)}")
         read_file(src, codes, cek, stop, rain, months_info)
 
     # ---------- cek jam bertumpuk di dalam satu route (SOP 8.4 butir 4) ----------

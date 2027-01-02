@@ -30,7 +30,7 @@ const dchip=v=>v==null||!isFinite(v)?"":`<span class="d${v<100?" down":""}">${v>
 
 /* ---------- Coal Hauling (logika sama dengan dashboard Coal Hauling) ---------- */
 const HC = H ? (()=>{
-  const M=H.mitra, Y=H.meta.year, MO=H.meta.month, LD=H.meta.lastDay, DIM=H.meta.daysInMonth, CUR=Y===2026?MO-1:-1, A=H.annual, RK=H.rkap;
+  const M=H.mitra, Y=H.meta.year, MO=H.meta.month, LD=H.meta.lastDay, DIM=H.meta.daysInMonth, CUR=MO-1, A=H.annual, RK=H.rkap;
   const run=(r,i)=>{ let t=0,n=0; H.run[r].facts.forEach(f=>{ if(f[1]===i){ t+=f[5]; n+=f[6]; } }); return {t,n}; };
   const RUN={H02:M.map((_,i)=>run("H02",i)), H1:M.map((_,i)=>run("H1",i))};
   const y02=(k,c)=>{ const s=A.st02[k], i=M.indexOf(c); return s==="ba"||s==="unsplit"?A.H0[c][k]+A.H2[c][k]:s==="wb"?A.WB[c][k]:s==="run"?RUN.H02[i].t:0; };
@@ -122,7 +122,8 @@ function render(){
       + `</tbody><tfoot><tr><td>Total</td>${row(k02,k1)}</tr></tfoot></table>`;
     // RKAP & sisa
     const ry02=HC.calc("H02","ytd"), ry1=HC.calc("H1","ytd"), t02=tot(ry02), t1=tot(ry1);
-    pRk.textContent=`Actual Jan–${BLN[HC.CUR]} vs RKAP setahun · sisa ${HC.remDays} hari s/d 31 Des`;
+    eYr.textContent=H.meta.year;
+    pRk.textContent=`Actual ${HC.CUR>0?"Jan–":""}${BLN[HC.CUR]} vs RKAP setahun · sisa ${HC.remDays} hari s/d 31 Des`;
     const blk=(n,t,col)=>{ const s=Math.max(t.T-t.a,0), mx=Math.max(t.T,t.a,1);
       return `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${n}</b><span class="${t.a>=t.e?"up":"down"}" style="font-weight:700">${pct(t.T?t.a/t.T*100:null)} dari RKAP</span></div>
         <div class="bar" style="--c:${col}"><i style="width:${t.a/mx*100}%"></i><b style="left:${t.e/mx*100}%"></b></div>
@@ -170,7 +171,7 @@ function render(){
       + ["H0","H1","ISP","H2"].map(r=>{ const x=KJ[r]; const lab = r==="H0" ? "<b>H0</b> <small style=\"color:var(--muted)\">rata-rata route</small>" : `<b>${r}</b>`;
           return x ? `<tr><td>${lab}</td><td class="r">${x.days}</td><td class="r">${nf1.format(x.sh)}</td><td class="r">${nf1.format(x.mmj)}</td><td class="r">${nf1.format(x.non)}</td><td class="r">${nf1.format(x.paj)}</td><td class="r">${nf1.format(x.uaj)}</td><td class="r">${kp("pa",x.pa)}</td><td class="r">${kp("ua",x.ua)}</td><td class="r">${kp("eu",x.eu)}</td></tr>`
                    : `<tr><td>${lab}</td><td colspan="9" style="color:var(--muted);text-align:center">Tidak ada data (route ISP mulai Juli 2026)</td></tr>`; }).join("") + `</tbody></table>`;
-    nKj.innerHTML = `PA jam = SH − LT MMJ · PA = PA jam ÷ SH · UA jam = PA jam − LT Bukan MMJ · UA = UA jam ÷ PA jam · EU = UA jam ÷ SH (= PA × UA). SH = 24 jam × hari kalender s/d data terakhir · LT MMJ = Technical + Weigh Bridge + Traffic + Dust · H0 = rata-rata route yang tersedia (Jan–Jun H1 &amp; H2, mulai Juli H1, ISP &amp; H2) · ISP dihitung mulai Juli 2026.`;
+    nKj.innerHTML = `PA jam = SH − LT MMJ · PA = PA jam ÷ SH · UA jam = PA jam − LT Bukan MMJ · UA = UA jam ÷ PA jam · EU = UA jam ÷ SH (= PA × UA). SH = 24 jam × hari kalender s/d data terakhir · LT MMJ = Technical + Weigh Bridge + Traffic + Dust · H0 = rata-rata route yang tersedia ${L&&L.meta.last>="2027"?"(H1, ISP &amp; H2).":"(Jan–Jun H1 &amp; H2, mulai Juli H1, ISP &amp; H2) · ISP dihitung mulai Juli 2026."}`;
     // hujan
     const R=L.rain.filter(x=>inP(x.d,last)), acc=new Map(); R.forEach(x=>{ const k=x.d+"|"+x.p; const o=acc.get(k)||{mm:0,h:0,p:x.p,d:x.d}; o.mm+=x.mm||0; o.h+=x.h||0; acc.set(k,o); });
     const wet=[...acc.values()].filter(o=>o.mm>0), days=new Set(wet.map(o=>o.d)).size, posN=L.pos.length;

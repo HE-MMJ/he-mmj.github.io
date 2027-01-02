@@ -296,7 +296,7 @@ function setMode(m){
     :`Coal received at port (H0+H2, SBL WB) · loss time gabungan ISP + H2 tanpa overlap · ${BLNF[MO-1]} ${Y}`;
   const nolTxt=ORD.filter(c=>S.nol[c]);
   $("dNote").innerHTML=`<b>Sumber:</b> ${esc(H.meta.source)} (folder ${esc(H.meta.sourceFolder)}). Tonase &amp; trips = ${h1?"sheet Input CH CCP - ISP68 (route H1)":"sheet SBL WB (Coal, mitra)"}. `
-    +`<b>Target bulanan</b> = ${S.fromX?(h1?`Monthly Plan sheet DAILY HAUL DASHBOARD × ${nf0.format(S.pct*100)}% (porsi H1, sama dengan aturan RKAP H1)`:"Monthly Plan sheet DAILY HAUL DASHBOARD"):`RKAP 2026 ${h1?"H1":""} (Monthly Plan Excel tidak terbaca)`}`
+    +`<b>Target bulanan</b> = ${S.fromX?(h1?`Monthly Plan sheet DAILY HAUL DASHBOARD × ${nf0.format(S.pct*100)}% (porsi H1, sama dengan aturan RKAP H1)`:"Monthly Plan sheet DAILY HAUL DASHBOARD"):`RKAP ${H.meta.year} ${h1?"H1":""} (Monthly Plan Excel tidak terbaca)`}`
     +(nolTxt.length?`; ${nolTxt.join(", ")} tidak lewat H1 bulan ini sehingga targetnya 0`:"")
     +`; Cumulative Target = target bulanan × tanggal ÷ ${S.DIM} hari; Daily Target = target bulanan ÷ ${S.DIM}. `
     +`% Cumulative Achieve dibanding target bulanan; % Today dibanding Daily Target. `

@@ -14,6 +14,12 @@ $LT   = "$R\03. Rainfall"
 $REPO = "$GAB\GitHub\he-mmj.github.io"
 $D    = "$REPO\dashboard-mmj"
 
+# ---------- Tahun data (user 2027-01-02: satu link, pilihan tahun 2026 & 2027) ----------
+# $TH = tahun utama (tahun kemarin / H-1), terbuka pertama. $TH_LAIN = tahun yang tetap bisa dipilih di halaman.
+# 2026 tetap dibuat ulang tiap hari supaya revisi data 2026 (mis. BSL, BA) ikut online.
+$TH      = (Get-Date).AddDays(-1).Year
+$TH_LAIN = @(2026..$TH | Where-Object { $_ -ne $TH -and $_ -ge ($TH - 1) })
+
 function Langkah($t) { Write-Host ""; Write-Host ">> $t" -ForegroundColor Cyan }
 function Gagal($t)   { Write-Host ""; Write-Host "GAGAL: $t" -ForegroundColor Red; exit 1 }
 
@@ -21,6 +27,8 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Gagal "Git belum ter
 
 # ---------- 1. Generate ulang dashboard dari Excel terbaru ----------
 if (-not $TanpaGenerate) {
+  foreach ($y in @($TH_LAIN) + $TH) {
+    $env:MMJ_TAHUN = "$y"
     $gen = @(
         @{ n = "Coal Hauling"; dir = $CH;  py = "Dashboard Tools\update_dashboard_hauling.py" },
         @{ n = "Batu Split";   dir = $BS;  py = "Dashboard Tools\update_dashboard.py" },
@@ -28,13 +36,15 @@ if (-not $TanpaGenerate) {
         @{ n = "Gabungan";     dir = $GAB; py = "Tools\build_gabungan.py" }
     )
     foreach ($g in $gen) {
-        Langkah "Update dashboard $($g.n)..."
+        Langkah "Update dashboard $($g.n) $y..."
         Push-Location $g.dir
         try {
             & python $g.py
-            if ($LASTEXITCODE -ne 0) { Gagal "generator $($g.n) error (lihat pesan di atas). Upload dibatalkan." }
+            if ($LASTEXITCODE -ne 0) { Gagal "generator $($g.n) $y error (lihat pesan di atas). Upload dibatalkan." }
         } finally { Pop-Location }
     }
+  }
+  Remove-Item Env:MMJ_TAHUN -ErrorAction SilentlyContinue
 }
 
 # ---------- 1b. Upload DITAHAN (user 2026-11-28: review dulu sebelum push) ----------
@@ -65,14 +75,14 @@ Langkah "Menyalin file dashboard..."
 foreach ($x in "$D","$D\tools\gabungan","$D\tools\coal-hauling\logos","$D\tools\batu-split","$D\tools\loss-time") {
     New-Item -ItemType Directory -Force $x | Out-Null
 }
-Copy-Item "$GAB\Dashboard MMJ 2026.html"                    "$D\index.html"        -Force
-Copy-Item "$CH\Dashboard Coal Hauling 2026.html"            "$D\coal-hauling.html" -Force
-Copy-Item "$BS\Dashboard Angkutan Batu Split 2026.html"     "$D\batu-split.html"   -Force
-Copy-Item "$LT\Dashboard Loss Time & Curah Hujan 2026.html" "$D\loss-time.html"    -Force
+Copy-Item "$GAB\Dashboard MMJ $TH.html"                    "$D\index.html"        -Force
+Copy-Item "$CH\Dashboard Coal Hauling $TH.html"            "$D\coal-hauling.html" -Force
+Copy-Item "$BS\Dashboard Angkutan Batu Split $TH.html"     "$D\batu-split.html"   -Force
+Copy-Item "$LT\Dashboard Loss Time & Curah Hujan $TH.html" "$D\loss-time.html"    -Force
 
 # build_gabungan.py versi repo sudah diubah collaborator (menu Heavy Equipment) -> jangan ditimpa
 Copy-Item "$GAB\Update Dashboard Gabungan.bat", "$GAB\Upload Dashboard ke GitHub.bat", "$GAB\Tools\exec_template.html", "$GAB\Tools\shell_template.html", "$GAB\Tools\upload_github.ps1" "$D\tools\gabungan" -Force
-Copy-Item "$CH\Update Dashboard Coal Hauling.bat", "$CH\Dashboard Tools\update_dashboard_hauling.py", "$CH\Dashboard Tools\hauling_template.html", "$CH\Dashboard Tools\target_rkap.json", "$CH\Dashboard Tools\logo_mmj.png" "$D\tools\coal-hauling" -Force
+Copy-Item "$CH\Update Dashboard Coal Hauling.bat", "$CH\Dashboard Tools\update_dashboard_hauling.py", "$CH\Dashboard Tools\hauling_template.html", "$CH\Dashboard Tools\target_rkap.json", "$CH\Dashboard Tools\target_rkap_2027.json", "$CH\Dashboard Tools\logo_mmj.png" "$D\tools\coal-hauling" -Force
 Copy-Item "$CH\Dashboard Tools\logos\*.png" "$D\tools\coal-hauling\logos" -Force
 Copy-Item "$BS\Update Dashboard.bat", "$BS\Dashboard Tools\update_dashboard.py", "$BS\Dashboard Tools\dashboard_template.html", "$BS\Dashboard Tools\logo_mmj.png" "$D\tools\batu-split" -Force
 Copy-Item "$LT\Update Dashboard Loss Time.bat", "$LT\Dashboard Tools\update_dashboard_losstime.py", "$LT\Dashboard Tools\losstime_template.html", "$LT\Dashboard Tools\logo_mmj.png" "$D\tools\loss-time" -Force
@@ -82,6 +92,13 @@ Langkah "Menyelaraskan dengan editan collaborator di repo..."
 & python "$GAB\Tools\selaraskan_repo.py" "$REPO"
 if ($LASTEXITCODE -eq 2) { Gagal "bentrok dengan editan collaborator (lihat daftar file di atas). Upload dibatalkan, repo tidak diubah." }
 if ($LASTEXITCODE -ne 0) { Gagal "penyelarasan dengan repo. Upload dibatalkan." }
+
+# ---------- 3c. Data tahun lain untuk pilihan tahun di halaman (js/data-tahun/<tahun>) ----------
+foreach ($y in $TH_LAIN) {
+    Langkah "Menyiapkan data $y untuk pilihan tahun..."
+    & python "$D\tools\gabungan\siapkan_tahun.py" "$GAB\Tools\cache\$y" $y
+    if ($LASTEXITCODE -ne 0) { Gagal "data tahun $y (siapkan_tahun.py). Upload dibatalkan." }
+}
 
 # ---------- 4. Bangun ulang halaman utama (index.html root: tab MMJ + Heavy Equipment) ----------
 $HEB = Join-Path $D "tools\gabungan\build_gabungan_he.py"

@@ -31,7 +31,18 @@ FOLDER = os.path.dirname(TOOLS)                 # 00. Dashboard Coal Hauling
 DASH_ROOT = os.path.dirname(FOLDER)             # 01. Dashboard
 TEMPLATE = os.path.join(TOOLS, "hauling_template.html")
 LOGO = os.path.join(TOOLS, "logo_mmj.png")
-OUTPUT = os.path.join(FOLDER, "Dashboard Coal Hauling 2026.html")
+# Tahun data: variabel lingkungan MMJ_TAHUN; tanpa itu = tahun kemarin (data H-1). Folder data mengikuti tahun:
+# ...\\{tahun-2017}. MMJ {tahun}\\...; skrip & hasil HTML tetap di folder 9. MMJ 2026 (user 2027-01-02: 1 dashboard, 2 tahun)
+TAHUN = int(os.environ.get("MMJ_TAHUN") or (dt.date.today() - dt.timedelta(days=1)).year)
+
+
+def folder_tahun(path, tahun=None):
+    y = tahun or TAHUN
+    return re.sub(r"([\\/])\d+\. MMJ 20\d\d(?=[\\/]|$)", lambda m: f"{m.group(1)}{y - 2017}. MMJ {y}", path, count=1)
+
+
+DATA_ROOT = folder_tahun(DASH_ROOT)             # 01. Dashboard di folder tahun data
+OUTPUT = os.path.join(FOLDER, f"Dashboard Coal Hauling {TAHUN}.html")
 PATTERN = "*Daily Report (Dashboard)*.xlsx"
 
 MITRA = ["GPU", "GE", "TRA", "BSL", "BKL"]
@@ -43,15 +54,15 @@ def find_source():
     if len(sys.argv) > 1:
         return sys.argv[1]
     months = []
-    for d in os.listdir(DASH_ROOT):
+    for d in os.listdir(DATA_ROOT):
         m = re.match(r"^(\d{1,2})\.\s", d)
-        if m and os.path.isdir(os.path.join(DASH_ROOT, d)):
-            files = [f for f in glob.glob(os.path.join(DASH_ROOT, d, PATTERN))
+        if m and os.path.isdir(os.path.join(DATA_ROOT, d)):
+            files = [f for f in glob.glob(os.path.join(DATA_ROOT, d, PATTERN))
                      if not os.path.basename(f).startswith("~$") and "copy" not in os.path.basename(f).lower()]
             if files:
                 months.append((int(m.group(1)), files))
     if not months:
-        raise SystemExit(f"Tidak ada file '{PATTERN}' di folder bulan dalam {DASH_ROOT}")
+        raise SystemExit(f"Tidak ada file '{PATTERN}' di folder bulan dalam {DATA_ROOT}")
     _, files = max(months, key=lambda x: x[0])
     def key(f):  # modified terbaru; bila sama, tanggal di nama file lalu revisi R terbesar
         n = os.path.basename(f)
@@ -136,8 +147,8 @@ class Route:
 
 def main():
     src = find_source()
-    print(f"Membaca : {os.path.relpath(src, DASH_ROOT)}")
-    tmp = os.path.join(tempfile.gettempdir(), "mmj_hauling_src.xlsx")
+    print(f"Membaca : {os.path.relpath(src, DATA_ROOT)}")
+    tmp = os.path.join(tempfile.gettempdir(), f"mmj_hauling_src_{TAHUN}.xlsx")
     shutil.copy2(src, tmp)
     wb = openpyxl.load_workbook(tmp, read_only=True, data_only=True)
 
@@ -263,8 +274,8 @@ def main():
                 out[(comp, "__sub__")] = months_of(r)
         return out
 
-    ba = read_table("Coal Hauled-Received Cummulative 2026 (Port Received-Based On BA)")
-    wbt = read_table("Coal Hauled-Received By SBL Port - 2026")
+    ba = read_table(f"Coal Hauled-Received Cummulative {TAHUN} (Port Received-Based On BA)")
+    wbt = read_table(f"Coal Hauled-Received By SBL Port - {TAHUN}")
     h1t = read_table("Coal Haul Use Partial MMJ Haul Road (CPP GPU-ISP68)")
 
     def pick(tbl, comp, word):
@@ -288,7 +299,7 @@ def main():
                 annual["detail"].append(["H1", c, lab, v])
 
     # status per bulan
-    cur = ym[1] - 1 if ym[0] == 2026 else -1
+    cur = ym[1] - 1 if ym[0] == TAHUN else -1
     st02, st1 = [], []
     split_seen = False
     for k in range(12):
@@ -314,23 +325,23 @@ def main():
     BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
     for k in range(12):
         if st02[k] == "unsplit":
-            cek.append({"lvl": "warn", "msg": f"Tabel BA {BLN[k]} 2026: seluruh tonase tercatat di baris Mine-Port, ISP-Port kosong. Ditampilkan sebagai \"H0+H2 belum dipisah\" sampai tabel BA dipisah."})
+            cek.append({"lvl": "warn", "msg": f"Tabel BA {BLN[k]} {TAHUN}: seluruh tonase tercatat di baris Mine-Port, ISP-Port kosong. Ditampilkan sebagai \"H0+H2 belum dipisah\" sampai tabel BA dipisah."})
         if st02[k] == "wb":
-            cek.append({"lvl": "info", "msg": f"Tabel BA {BLN[k]} 2026 belum terisi; dipakai angka WB (Port Received)."})
+            cek.append({"lvl": "info", "msg": f"Tabel BA {BLN[k]} {TAHUN} belum terisi; dipakai angka WB (Port Received)."})
         if k < cur and st1[k] == "none":
-            cek.append({"lvl": "warn", "msg": f"Tabel H1 (CPP GPU-ISP68) {BLN[k]} 2026 masih kosong; tonase H1 bulan itu belum tampil."})
+            cek.append({"lvl": "warn", "msg": f"Tabel H1 (CPP GPU-ISP68) {BLN[k]} {TAHUN} masih kosong; tonase H1 bulan itu belum tampil."})
         if st02[k] == "ba":
             diff = sum(annual["H0"][c][k] + annual["H2"][c][k] - annual["WB"][c][k] for c in MITRA)
             if abs(diff) > 1:
-                cek.append({"lvl": "info", "msg": f"{BLN[k]} 2026: selisih BA - WB = {diff:,.2f} t."})
+                cek.append({"lvl": "info", "msg": f"{BLN[k]} {TAHUN}: selisih BA - WB = {diff:,.2f} t."})
     if cur >= 0 and st02[cur] == "run":
         wb_cur = sum(annual["WB"][c][cur] for c in MITRA)
         run_cur = sum(v[0] for v in r02.facts.values())
         if wb_cur and abs(wb_cur - run_cur) > 1:
-            cek.append({"lvl": "warn", "msg": f"{BLN[cur]} 2026: total SBL WB ({run_cur:,.2f} t) berbeda dengan tabel WB tahunan ({wb_cur:,.2f} t)."})
+            cek.append({"lvl": "warn", "msg": f"{BLN[cur]} {TAHUN}: total SBL WB ({run_cur:,.2f} t) berbeda dengan tabel WB tahunan ({wb_cur:,.2f} t)."})
 
     # ---------- target RKAP (H0+H2) & H1 = persen x H0+H2 ----------
-    rkap_file = os.path.join(TOOLS, "target_rkap.json")
+    rkap_file = os.path.join(TOOLS, "target_rkap.json" if TAHUN == 2026 else f"target_rkap_{TAHUN}.json")
     rkap = {"H02": {}, "H1": {}, "h1Pct": None, "source": None}
     if os.path.exists(rkap_file):
         cfg = json.load(open(rkap_file, encoding="utf-8"))
@@ -341,13 +352,13 @@ def main():
             rkap["H02"][c] = v
             rkap["H1"][c] = [round(x * pctH1 / 100, 2) for x in v]
         rkap["h1Pct"], rkap["source"] = pctH1, "RKAP"
-        print(f"Target  : RKAP (target_rkap.json), H1 = {pctH1:g}% x H0+H2")
+        print(f"Target  : RKAP ({os.path.basename(rkap_file)}), H1 = {pctH1:g}% x H0+H2")
         cur_rk = {c: rkap["H02"][c][ym[1] - 1] for c in MITRA}
         if targets and any(abs(cur_rk[c] - targets.get(c, 0)) > 1 for c in MITRA):
             cek.append({"lvl": "info", "msg": "Target bulan ini memakai RKAP (" + ", ".join(f"{c} {cur_rk[c]:,.0f}" for c in MITRA)
                         + " t). Monthly Plan di sheet DAILY HAUL DASHBOARD berbeda (" + ", ".join(f"{c} {targets.get(c,0):,.0f}" for c in MITRA) + " t)."})
     else:
-        print("Target  : target_rkap.json tidak ada, pakai Monthly Plan DAILY HAUL DASHBOARD")
+        print(f"Target  : {os.path.basename(rkap_file)} tidak ada, pakai Monthly Plan DAILY HAUL DASHBOARD")
         for c in MITRA:
             v = [0.0] * 12; v[ym[1] - 1] = targets.get(c, 0.0)
             rkap["H02"][c] = v; rkap["H1"][c] = [x * .85 for x in v]

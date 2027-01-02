@@ -20,7 +20,18 @@ except ImportError:
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.dirname(TOOLS)
 TEMPLATE = os.path.join(TOOLS, "dashboard_template.html")
-OUTPUT = os.path.join(FOLDER, "Dashboard Angkutan Batu Split 2026.html")
+# Tahun data: variabel lingkungan MMJ_TAHUN; tanpa itu = tahun kemarin (data H-1). Folder data mengikuti tahun:
+# ...\\{tahun-2017}. MMJ {tahun}\\...; skrip & hasil HTML tetap di folder 9. MMJ 2026 (user 2027-01-02: 1 dashboard, 2 tahun)
+TAHUN = int(os.environ.get("MMJ_TAHUN") or (dt.date.today() - dt.timedelta(days=1)).year)
+
+
+def folder_tahun(path, tahun=None):
+    y = tahun or TAHUN
+    return re.sub(r"([\\/])\d+\. MMJ 20\d\d(?=[\\/]|$)", lambda m: f"{m.group(1)}{y - 2017}. MMJ {y}", path, count=1)
+
+
+DATA_DIR = folder_tahun(FOLDER)
+OUTPUT = os.path.join(FOLDER, f"Dashboard Angkutan Batu Split {TAHUN}.html")
 PATTERN = "*Database Angkutan Batu Split*.xlsx"
 
 
@@ -28,12 +39,12 @@ def find_source():
     if len(sys.argv) > 1:
         return sys.argv[1]
     # Excel dengan waktu modifikasi (Date modified) terbaru di folder Input Daily
-    files = [f for f in glob.glob(os.path.join(FOLDER, "*.xls*"))
+    files = [f for f in glob.glob(os.path.join(DATA_DIR, "*.xls*"))
              if os.path.splitext(f)[1].lower() in (".xlsx", ".xlsm")
              and not os.path.basename(f).startswith("~$")
              and "copy" not in os.path.basename(f).lower() and "rapi" not in os.path.basename(f).lower()]
     if not files:
-        raise SystemExit(f"Tidak ada file Excel (.xlsx) di {FOLDER}")
+        raise SystemExit(f"Tidak ada file Excel (.xlsx) di {DATA_DIR}")
     def key(f):  # modified terbaru; bila sama, bulan di nama file lalu revisi R terbesar
         name = os.path.basename(f)
         p = re.match(r"(\d{4})\.(\d{2})", name)
@@ -100,7 +111,7 @@ def main():
     src = find_source()
     print(f"Membaca : {os.path.basename(src)}")
     # salin dulu supaya tetap bisa dibaca walau file sedang dibuka di Excel
-    tmp = os.path.join(tempfile.gettempdir(), "mmj_dash_src.xlsx")
+    tmp = os.path.join(tempfile.gettempdir(), f"mmj_dash_src_{TAHUN}.xlsx")
     shutil.copy2(src, tmp)
     wb = openpyxl.load_workbook(tmp, read_only=True, data_only=True)
 

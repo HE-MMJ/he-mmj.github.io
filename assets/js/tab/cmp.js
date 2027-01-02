@@ -114,6 +114,8 @@ const compact=v=>v>=1e6?nf2.format(v/1e6)+"jt":v>=1e3?nf1.format(v/1e3)+"rb":nf0
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const $=id=>document.getElementById(id), getD=k=>typeof window.mmjData==="function"?window.mmjData(k):null;
 const H=getD("haul"), L=getD("lt"), R=H&&L?cmpEngine(H,L):null;
+const ISP3=!!R&&R.Y>2026;   /* mulai 2027 route ISP dipakai sepanjang tahun */
+if(ISP3){ $("cR1").querySelector("b").textContent="Pasangan:"; $("cR2").remove(); $("cR3").textContent=""; }
 
 function applyTheme(t){ if(t==="dark") document.documentElement.setAttribute("data-theme","dark"); else document.documentElement.removeAttribute("data-theme"); $("cTheme").textContent="Tema: "+(t==="dark"?"gelap":"terang"); }
 let theme="light"; try{ theme=localStorage.getItem("mmjTheme")||localStorage.getItem("dashTheme3")||"light"; }catch(e){} applyTheme(theme);
@@ -134,7 +136,7 @@ function drawPair(el,p,list,mode){
   if(!list.length){ el.innerHTML='<div class="empty">Belum ada data</div>'; return; }
   const day=mode==="d", ml=52, mr=10;
   const W=Math.round(Math.max(el.clientWidth||900, ml+mr+list.length*(day?(innerWidth<700?45:36):62))), band=(W-ml-mr)/list.length, bw=Math.min(band*.64,46), cx=i=>ml+band*(i+.5);
-  const xLab=x=>day?String(x.d):BLN[x.k]+(x.part?` 1–${x.n}`:"");
+  const xLab=x=>day?String(x.d):BLN[x.k]+(x.part&&x.n?` 1–${x.n}`:"");
   const step=m=>{ const s=m/3, q=Math.pow(10,Math.floor(Math.log10(s))), r=s/q; return (r>5?10:r>2.5?5:r>2?2.5:r>1?2:1)*q; };
   function panel(max,h,f){ const st=step(max||1), top=Math.ceil((max||1)/st)*st, y=v=>18+h-v/top*h; let g="";
     for(let v=0;v<=top+1e-6;v+=st) g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="${v?"var(--grid)":"var(--axis)"}"/><text x="${ml-7}" y="${y(v)+4}" text-anchor="end">${f(v)}</text>`;
@@ -184,7 +186,7 @@ function table(p,list,tot,mode){
     <tr>${["Aktual","Target","Capaian",r1,r2,"Dalam route","Antar route","Total","MMJ","Bukan MMJ","% waktu"].map(t=>`<th class="r">${t}</th>`).join("")}</tr></thead><tbody>`
     +list.map(x=>`<tr class="${x.ok?"":"off"}"><td>${day?`${x.d} ${BLN[R.MO-1]}`:BLN[x.k]+(x.part?` 1–${x.n}`:"")}${x.ok?"":" *"}</td>${cells(x,x.lt)}</tr>`).join("")
     +`</tbody><tfoot><tr><td>Total</td>${tot.count?cells(tot,tot.lt):'<td colspan="11">Belum ada data</td>'}</tr></tfoot></table></div>`
-    +`<p class="cap">Total = ${r1} + ${r2} − dobel dalam route − dobel antar route.${day?"":` Jan–Jun hanya ${p.base} (ISP sudah termasuk, ditandai –); kolom ISP mulai Juli.`}${list.some(x=>!x.ok)?" * Data belum lengkap, tidak masuk total.":""}</p></details>`;
+    +`<p class="cap">Total = ${r1} + ${r2} − dobel dalam route − dobel antar route.${day||ISP3?"":` Jan–Jun hanya ${p.base} (ISP sudah termasuk, ditandai –); kolom ISP mulai Juli.`}${list.some(x=>!x.ok)?" * Data belum lengkap, tidak masuk total.":""}</p></details>`;
 }
 
 /* periode: SEL null = Semua (per bulan) · {a,z} = tanggal a s/d z bulan berjalan (per hari) */
@@ -201,8 +203,8 @@ function summary(p,v){
     :`<tr><td>${n}</td><td colspan="5">Data produksi / loss time belum lengkap</td></tr>`;
   let rows, note;
   if(v.mode==="m"){
-    rows=row(`${BLN[R.MO-1]} 1–${p.cut}`,p.mtd)+row("Tahun berjalan",p.ytd);
-    note=`Jan–Jun: loss time ${p.base} saja (ISP sudah termasuk) · mulai Juli: ${p.loss}`;
+    rows=row(BLN[R.MO-1]+(p.cut?` 1–${p.cut}`:""),p.mtd)+row("Tahun berjalan",p.ytd);
+    note=ISP3?`Loss time ${p.loss}`:`Jan–Jun: loss time ${p.base} saja (ISP sudah termasuk) · mulai Juli: ${p.loss}`;
   }else{
     const o=v.ok, all=o.length&&o.length===p.cut;                  // pilihan sudah mencakup seluruh bulan berjalan
     rows=row(o.length?span(o[0].d,o[o.length-1].d):span(SEL.a,SEL.z),v.tot)+(all?"":row(`${BLN[R.MO-1]} 1–${p.cut} (pembanding)`,p.mtd));
@@ -217,7 +219,7 @@ function section(p,v){
   const day=v.mode==="d";
   const title=day?`Per hari · ${span(SEL.a,SEL.z)} ${R.Y}`:`Per bulan ${R.Y}`;
   const sub=day?`Target harian = RKAP bulan ÷ ${R.DIM} hari${p.prodLast!==p.ltDay&&SEL.z>p.cut?` · produksi terisi s/d tanggal ${p.prodLast}, loss time s/d tanggal ${p.ltDay}`:""}`
-    :`Bulan selesai = sebulan penuh · ${BLNF[R.MO-1]} = tanggal 1–${p.cut}, target pro rata`;
+    :`Bulan selesai = sebulan penuh · ${BLNF[R.MO-1]} ${p.cut?`= tanggal 1–${p.cut}, target pro rata`:"belum lengkap"}`;
   const leg='<div class="legend"><span><i style="background:var(--prod)"></i>Produksi</span><span><i class="tl"></i>Target RKAP</span><span><i style="background:var(--mmj)"></i>Loss time MMJ</span><span><i style="background:var(--non)"></i>Bukan MMJ</span></div>';
   return `<section class="grid" style="margin-top:16px"><div class="card c12" id="cv-main"><div class="ch"><div><h2>${title}</h2><p>${sub}</p></div>${v.c?`<span class="rel">r = ${nf2.format(v.c.r)} · ${rWord(v.c)}</span>`:""}</div>${leg}<div class="plot" id="cPlot"></div>${table(p,v.list,v.tot,v.mode)}</div></section>`;
 }
@@ -235,7 +237,7 @@ function tickItems(p,v){
     !day&&p.ytd.count?{ic:"route",tone:p.ytd.ach>=100?"good":"bad",tag:"Tahun berjalan",html:`Capaian <b>${pct(p.ytd.ach)}</b> · loss time <b>${jam(p.ytd.lt.t)} jam</b>`}:null,
     day&&v.ok.length?{ic:"route",tone:v.tot.ach>=100?"good":"bad",tag:p.prod,html:`Capaian ${span(v.ok[0].d,v.ok[v.ok.length-1].d)} <b>${pct(v.tot.ach)}</b> · loss time ${p.loss} <b>${jam(v.tot.lt.t)} jam</b>`}:null,
     top?{ic:"clock",tone:"warn",tag:"Loss time tertinggi",html:`<b>${day?`Tanggal ${top.d} ${mon}`:BLNF[top.k]}</b>: ${jam(top.lt.t)} jam · capaian ${pct(top.ach)}`}:null,
-    p.prodLast!==p.ltDay&&(!day||SEL.z>p.cut)?{ic:"clock",tone:"info",tag:"Batas data",html:`${p.prod} dibandingkan s/d tanggal <b>${p.cut}</b>`}:null];
+    p.prodLast!==p.ltDay&&(!day||SEL.z>p.cut)?{ic:"clock",tone:"info",tag:"Batas data",html:p.cut?`${p.prod} dibandingkan s/d tanggal <b>${p.cut}</b>`:`Produksi ${p.prod} bulan ini belum terisi`}:null];
 }
 
 /* satu pintu untuk semua perubahan filter (pasangan & periode) */
@@ -243,7 +245,7 @@ function show(){
   const p=CUR, v=viewOf(p), y=window.scrollY;
   $("cPair").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===p.id));
   $("cBody").querySelectorAll("details[data-k]").forEach(d=>{ if(d.open) OPEN.add(d.dataset.k); else OPEN.delete(d.dataset.k); });
-  $("cSub").textContent=`${BLNF[R.MO-1]} ${R.Y} berjalan · produksi ${p.prod} s/d tgl ${p.prodLast} · loss time s/d ${+R.ltLast.slice(8)} ${BLN[+R.ltLast.slice(5,7)-1]}`;
+  $("cSub").textContent=`${BLNF[R.MO-1]} ${R.Y} berjalan · produksi ${p.prod} ${p.prodLast?`s/d tgl ${p.prodLast}`:"belum terisi"} · loss time s/d ${+R.ltLast.slice(8)} ${BLN[+R.ltLast.slice(5,7)-1]}`;
   $("cNavView").textContent=v.mode==="d"?"Per hari":"Per bulan";
   $("cSum").innerHTML=summary(p,v);
   $("cBody").innerHTML=section(p,v);

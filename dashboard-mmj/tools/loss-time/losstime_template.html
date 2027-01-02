@@ -1075,7 +1075,7 @@ function renderKinerja(){
     + (D.ytd ? tr(`Kumulatif ${K.yr}`, D.ytd, "tot") : "") + `</tbody></table>`;
   $("tKj").innerHTML = tbl;
   $("nKj").innerHTML = `SH = 24 jam × hari kalender (bulan berjalan sampai tanggal data terakhir) · LT MMJ = R (Technical + Weigh Bridge) + D (Traffic + Dust) · LT Bukan MMJ = Idle, Social Issue, Community Party, NH, FM, RG, Mitra Company.<br>`
-    + `PA jam = SH − LT MMJ · PA% = PA jam ÷ SH · UA jam = PA jam − LT Bukan MMJ · UA% = UA jam ÷ PA jam · EU jam = SH − semua LT · EU% = EU jam ÷ SH (= PA% × UA%). H0 = rata-rata jam loss time route yang tersedia (Jan–Jun H1 &amp; H2, mulai Juli H1, ISP &amp; H2). Kumulatif = jumlah jam seluruh bulan lalu dihitung ulang (bukan rata-rata persen bulanan).`;
+    + `PA jam = SH − LT MMJ · PA% = PA jam ÷ SH · UA jam = PA jam − LT Bukan MMJ · UA% = UA jam ÷ PA jam · EU jam = SH − semua LT · EU% = EU jam ÷ SH (= PA% × UA%). H0 = rata-rata jam loss time route yang tersedia (${LAST>="2027"?"H1, ISP &amp; H2":"Jan–Jun H1 &amp; H2, mulai Juli H1, ISP &amp; H2"}). Kumulatif = jumlah jam seluruh bulan lalu dihitung ulang (bukan rata-rata persen bulanan).`;
   return K;
 }
 $("segKj").onclick = e => { const b=e.target.closest("button"); if(!b) return; st.kj=b.dataset.v; render(); };
@@ -1154,7 +1154,7 @@ function render(){
   /* header */
   $("periodTxt").textContent = `${dLabel(a).replace(a.slice(0,4)===b.slice(0,4)?/ \d{4}$/:/$^/,"")} – ${dLabel(b)}`;
   const vw = st.view==="lt" ? "Loss time" : "Rainfall";
-  $("eyebrow").textContent = st.bulan ? `${vw} ${BLNF[+st.bulan.slice(5)-1]} ${st.bulan.slice(0,4)}` : (st.dari||st.sampai) ? `${vw} periode terpilih` : `${vw} ${months.length===1?BLNF[+months[0].slice(5)-1]+" "+months[0].slice(0,4):"2026"}`;
+  $("eyebrow").textContent = st.bulan ? `${vw} ${BLNF[+st.bulan.slice(5)-1]} ${st.bulan.slice(0,4)}` : (st.dari||st.sampai) ? `${vw} periode terpilih` : `${vw} ${months.length===1?BLNF[+months[0].slice(5)-1]+" "+months[0].slice(0,4):LAST.slice(0,4)}`;
   $("sub").textContent = st.view==="lt" ? `${evN} kejadian stop hauling · route ${routesSel.join(", ")}${typeTxt} · data sampai ${dLabel(LAST)}`
     : `${R.length} catatan hujan Input TCH · route ${routesSel.join(", ")} · data sampai ${dLabel(LAST)}`;
   $("stamp").innerHTML = `Diperbarui<br>${DATA.meta.generated||""}`;
