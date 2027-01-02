@@ -109,3 +109,13 @@ html[data-theme="dark"] .mmj-wall-card p{color:#9aa6c4}
   @view-transition{navigation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* pilihan tahun data (2026 / 2027): di sidebar (desktop) & bar atas (HP) */
+.mmj-tahun{display:flex;gap:4px;margin:0 4px 10px;padding:4px;border-radius:12px;background:var(--surface-2,rgba(99,102,241,.08));border:1px solid var(--line,#e2e8f0)}
+.mmj-tahun button{flex:1;min-height:34px;padding:4px 14px;border:0;border-radius:9px;background:transparent;color:var(--ink-2,#4d5677);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.mmj-tahun button:hover{color:var(--ink,#121833)}
+.mmj-tahun button[aria-pressed="true"]{background:var(--accent,#4f46e5);color:#fff}
+.mmj-tahun button:focus-visible{outline:2px solid var(--accent,#4f46e5);outline-offset:2px}
+html[data-theme="dark"] .mmj-tahun{border-color:rgba(255,255,255,.14)}
+.mmj-mobilebar .mmj-tahun{margin:0 0 0 auto}
+@media print{.mmj-tahun{display:none!important}}

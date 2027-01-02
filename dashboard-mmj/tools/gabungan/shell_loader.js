@@ -389,7 +389,58 @@
     return m ? parseInt(m[1], 10) : 0;
   }
 
+  /* ------------------------------------------------- pilihan tahun data --- */
+  /* window.MMJ_TAHUN = [tahun utama, tahun lain ...] (ditulis build). Tahun
+     utama terbuka pertama; tahun lain dipilih lewat tombol atau ?y=2026 dan
+     diingat selama tab browser ini terbuka (sessionStorage). */
+  var TAHUN = window.MMJ_TAHUN || [];
+  var TAHUN_TAB = { exec: 1, haul: 1, dhp: 1, cmp: 1, batu: 1, peta: 1, lt: 1, rf: 1, petalt: 1 };
+  var tahunAktif = (function () {
+    var m = /[?&]y=(20\d\d)/.exec(location.search || ""), y = m ? +m[1] : 0;
+    if (!y) { try { y = +(sessionStorage.getItem("mmjTahun") || 0); } catch (e) { } }
+    if (TAHUN.indexOf(y) < 0) y = TAHUN[0] || 0;
+    try { sessionStorage.setItem("mmjTahun", String(y)); } catch (e) { }
+    return y;
+  })();
+
+  function srcTahun(src) {
+    if (!src || !tahunAktif || tahunAktif === TAHUN[0]) return src;
+    return src
+      .replace(/(assets\/data\/(?:haul|batu|lt))\.js/, "$1-" + tahunAktif + ".js")
+      .replace(/(assets\/js\/tab\/(?:peta|petalt))\.js/, "$1-" + tahunAktif + ".js");
+  }
+
+  function buatTahun() {
+    var box = document.createElement("div");
+    box.className = "mmj-tahun";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Tahun data");
+    TAHUN.slice().sort().forEach(function (y) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = y;
+      b.setAttribute("aria-pressed", y === tahunAktif ? "true" : "false");
+      b.addEventListener("click", function () {
+        if (y === tahunAktif) return;
+        try { sessionStorage.setItem("mmjTahun", String(y)); } catch (e) { }
+        location.search = "?y=" + y;
+      });
+      box.appendChild(b);
+    });
+    return box;
+  }
+
+  function mountTahun(tab) {
+    var old = document.querySelectorAll(".mmj-tahun");
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    if (TAHUN.length < 2 || !TAHUN_TAB[tab]) return;
+    var nav = document.getElementById("mmjNav"), bar = document.querySelector(".mmj-mobilebar");
+    if (nav && nav.parentNode) nav.parentNode.insertBefore(buatTahun(), nav);
+    if (bar) bar.appendChild(buatTahun());
+  }
+
   function srcData(src) {
+    src = srcTahun(src);
     var mb = bulanAktif();
     if (!mb && pageTab === "he") {
       var list = window.MMJ_BULAN || [];
@@ -557,6 +608,7 @@
     mountUserMenu();
     mountTheme();
     mountBulan(tab);
+    mountTahun(tab);
     applyAuthMenus();
 
     runQueue(queue, tab, token, 0);
@@ -593,6 +645,7 @@
     }
 
     mountBulan(tab === "rf" ? "lt" : tab);
+    mountTahun(tab);
 
     runQueue(queue, tab, ++seq, 0);
   }

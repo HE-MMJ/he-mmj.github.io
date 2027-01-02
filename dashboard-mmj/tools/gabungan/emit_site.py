@@ -536,7 +536,61 @@ def _content_version(html, here, extra="", root=None):
                     if filename.endswith(".json"):
                         with open(os.path.join(d, filename), "rb") as f:
                             h.update(f.read())
+        d = os.path.join(root, "js", "data-tahun")
+        for base, dirs, names in os.walk(d):
+            dirs.sort()
+            for filename in sorted(names):
+                with open(os.path.join(base, filename), "rb") as f:
+                    h.update(f.read())
     return h.hexdigest()[:10]
+
+
+# --------------------------------------------------------- data per tahun ---
+# js/data-tahun/<YYYY>/{haul,batu,lt,peta,petalt}.json = data tahun selain tahun
+# utama (ditulis siapkan_tahun.py saat upload harian). Tiap file menjadi
+# assets/data/<tab>-<YYYY>.js (peta: assets/js/tab/<tab>-<YYYY>.js); shell.js
+# memuatnya bila pengunjung memilih tahun itu.
+_TAHUN_DATA = ("haul", "batu", "lt")
+_TAHUN_PETA = ("peta", "petalt")
+
+
+def _tahun_lain(root, utama):
+    d = os.path.join(root, "js", "data-tahun")
+    if not os.path.isdir(d):
+        return []
+    need = ["%s.json" % k for k in _TAHUN_DATA + _TAHUN_PETA]
+    return sorted((int(n) for n in os.listdir(d)
+                   if re.fullmatch(r"20\d\d", n) and int(n) != utama
+                   and all(os.path.exists(os.path.join(d, n, f)) for f in need)), reverse=True)
+
+
+def _tahun_utama(html):
+    """Tahun data di shell (meta.year dashboard Coal Hauling)."""
+    m = re.search(r'<template id="mmjT_haul">.*?</template>', html, re.S)
+    y = re.search(r'"year":(20\d\d)', m.group(0)) if m else None
+    return int(y.group(1)) if y else 2026
+
+
+def _emit_tahun(root, tahun):
+    """Tulis aset data tiap tahun tambahan (dipanggil sesudah aset tahun utama)."""
+    for y in tahun:
+        src = os.path.join(root, "js", "data-tahun", str(y))
+        for tab in _TAHUN_DATA:
+            lit = open(os.path.join(src, tab + ".json"), encoding="utf-8").read().strip()
+            rel = "assets/data/%s-%d.js" % (tab, y)
+            _write(os.path.join(root, rel), _data_file(rel, tab, lit))
+        for tab in _TAHUN_PETA:
+            app = os.path.join(root, "assets", "js", "tab", tab + ".js")
+            if not os.path.exists(app):
+                continue
+            code = open(app, encoding="utf-8").read()
+            m = re.search(r"\bconst P = ", code)
+            if not m:
+                raise SystemExit("data peta (const P) tidak ditemukan di " + app)
+            end = _find_literal(code, m.end())
+            lit = open(os.path.join(src, tab + ".json"), encoding="utf-8").read().strip()
+            _write(os.path.join(root, "assets", "js", "tab", "%s-%d.js" % (tab, y)),
+                   code[:m.end()] + lit + code[end + 1:])
 
 
 def _bulan_tersedia(root):
@@ -794,6 +848,11 @@ def emit(html, root, version=None):
         page_data[tab] = {"markup": markup, "head": "\n".join(head_tags),
                           "scripts": script_tags}
 
+    # ---- data tahun lain (pilihan tahun di sidebar)
+    utama = _tahun_utama(html)
+    tahun = _tahun_lain(root, utama)
+    _emit_tahun(root, tahun)
+
     # ---- loader
     here = os.path.dirname(os.path.abspath(__file__))
     loader = open(os.path.join(here, "shell_loader.js"), encoding="utf-8-sig").read()
@@ -882,7 +941,7 @@ def emit(html, root, version=None):
 <meta http-equiv="Expires" content="0">
 %(head)s
 <meta name="theme-color" content="#6366f1">
-<meta name="description" content="Dashboard MMJ 2026: Eksekutif, Heavy Equipment (Timesheet HE/WT), Coal Hauling, Batu Split, Loss Time &amp; Rainfall.">
+<meta name="description" content="Dashboard MMJ: Eksekutif, Heavy Equipment (Timesheet HE/WT), Coal Hauling, Batu Split, Loss Time &amp; Rainfall.">
 <link rel="icon" type="image/png" href="%(p)s%(fav)s%(q)s">
 <link rel="stylesheet" id="mmjBootCss" href="%(p)sassets/css/boot.css%(q)s">
 %(intro_css)s<link rel="stylesheet" href="%(p)sassets/css/theme.css%(q)s">
@@ -896,13 +955,13 @@ def emit(html, root, version=None):
 %(markup)s
 
 <script src="%(p)sassets/js/auth.js%(q)s"></script>
-<script>window.MMJ_BULAN = %(bulan)s;</script>%(view)s
+<script>window.MMJ_BULAN = %(bulan)s; window.MMJ_TAHUN = %(tahun)s;</script>%(view)s
 <script src="%(p)sassets/js/shell.js%(q)s"></script>
 %(intro_js)s%(scripts)s</body>
 </html>
 """ % {"ver": version, "tab": tab, "head": head, "p": prefix, "fav": fav_href,
        "q": q, "nojs": _prefix_paths(nojs, prefix), "markup": markup,
-       "bulan": json.dumps(bulan), "view": view, "intro_css": intro_css,
+       "bulan": json.dumps(bulan), "tahun": json.dumps([utama] + tahun), "view": view, "intro_css": intro_css,
        "intro_js": intro_js, "scripts": _prefix_paths(data["scripts"], prefix),
        "auth": (' data-mmj-auth-page="%s"' % page["auth"]) if page.get("auth") else ""}
 
